@@ -13,6 +13,7 @@ from detector.backends.custom import (
     OstreeRefBackend,
     SereinReleaseBackend,
     TracktionAurBackend,
+    VscodeApiBackend,
 )
 from detector.backends.git_commits import GitCommitsBackend
 from detector.backends.git_tags import GitTagsBackend
@@ -42,6 +43,7 @@ BACKENDS = {
     "lsfg-vk-cgit": LsfgVkCgitBackend,
     "tracktion-aur": TracktionAurBackend,
     "ostree-ref": OstreeRefBackend,
+    "vscode-api": VscodeApiBackend,
     "regex": RegexBackend,
     "regex2": RegexBackend,
     "html-hrefs": RegexBackend,

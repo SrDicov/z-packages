@@ -231,13 +231,11 @@ packages:
     backend: "tags-date-transform"
     url: "https://github.com/vinceliuice/Vimix-cursors"
   vscode-bin:
-    backend: "regex2"
+    backend: "vscode-api"
     url: "https://update.code.visualstudio.com/api/update/linux-x64/stable/latest"
-    pattern: "\"name\"\\s*:\\s*\"([^\"]+)\""
   vscode-nk:
-    backend: "regex2"
+    backend: "vscode-api"
     url: "https://update.code.visualstudio.com/api/update/linux-x64/stable/latest"
-    pattern: "\"name\"\\s*:\\s*\"([^\"]+)\""
   waterfox:
     backend: "html-hrefs"
     url: "https://cdn.waterfox.com/waterfox/releases/"

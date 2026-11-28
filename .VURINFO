@@ -100,9 +100,9 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 4,
+    "revision": 2,
     "subpackages": [],
-    "version": "9.0.25"
+    "version": "9.0.27"
   },
   {
     "archs": [
@@ -238,7 +238,7 @@
       "procps-ng"
     ],
     "checksum": [
-      "sha256:939c51347b501a860a3f934747efe0702134a313223594c50071cd739e97eeda"
+      "sha256:9ae5d15afef06ed630206e70a5ee5689b2174fab3792eaa0a546df0669b4c7e0"
     ],
     "depends": [
       "hicolor-icon-theme",
@@ -266,7 +266,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.20.3"
+    "version": "0.20.4"
   },
   {
     "archs": [
@@ -455,7 +455,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:c10bb3951e03b430263024f35ae4356fe092e93cf7e5df54162b8982992baba2"
+      "sha256:1b07d2dca20d8bc49dc00c9f22e8b9138feb71ca12b450cf8607f7d6497e9ad7"
     ],
     "depends": [
       "alsa-lib",
@@ -491,7 +491,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.100.58"
+    "version": "1.100.59"
   },
   {
     "archs": [
@@ -1254,7 +1254,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:36257f5d7859c98b04c4c51d98d17d8f20a464f093794263c866dc61870462f2"
+      "sha256:495a628de3d288a25d3eb402b5f0ff6c8741eb9f196035e87895a6e4bb353c54"
     ],
     "depends": [
       "gpu-screen-recorder-nk",
@@ -1300,7 +1300,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.15.1"
+    "version": "2.0.0"
   },
   {
     "archs": [
@@ -1353,7 +1353,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:88f3c53a237182e872ac3061cc8c129e75aecbce84aead834225d8103096c254"
+      "sha256:2d5ba1e03c4da061de9adf2b714b967ab55b7b017b37cd93080fdb97c0038886"
     ],
     "depends": [],
     "distfiles": [
@@ -1371,9 +1371,9 @@
       "helium-browser-bin>=0"
     ],
     "restricted": false,
-    "revision": 2,
+    "revision": 1,
     "subpackages": [],
-    "version": "0.21.3.1"
+    "version": "0.22.5.1"
   },
   {
     "archs": [
@@ -2093,7 +2093,7 @@
     "build_style": "cmake",
     "checkdepends": [],
     "checksum": [
-      "sha256:53c41be72af97d9ede274a63c9c1034c58726d862905763ed6e5a564ae42ba6b"
+      "sha256:7dc82a531537fd068f51110fa49c4cab01f3419d9e2cb8c2c2f2e8c49e26bcde"
     ],
     "depends": [
       "${sourcepkg}>=${version}_${revision}",
@@ -2152,13 +2152,13 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 4,
+    "revision": 1,
     "subpackages": [
       {
         "pkgname": "hyprtoolkit-devel"
       }
     ],
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   {
     "archs": [
@@ -2283,7 +2283,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:fe7567821f965d5548a3aa2b86f249aa3c761a3b7cac7c3119836507447c6c5b"
+      "sha256:7aa57299b09c21abc6e32a55df57a98d122e486d1dffef915d7a717c8f8b20a9"
     ],
     "depends": [
       "alsa-lib",
@@ -2329,9 +2329,9 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 2,
+    "revision": 1,
     "subpackages": [],
-    "version": "7.3.4"
+    "version": "7.4.5"
   },
   {
     "archs": [
@@ -3029,7 +3029,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:935bd8950122f3a3773e1cfb7abe882a2000ed05a5d7a6a68f2b63ac7175312a"
+      "sha256:0a9a5e4dd64457d617905a3128fa85c8e6d5d25305e0d124a916469e3bbc3c05"
     ],
     "depends": [
       "glycin-loaders",
@@ -3075,7 +3075,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 20,
+    "revision": 21,
     "subpackages": [],
     "version": "0.1.0"
   },
@@ -3161,9 +3161,9 @@
       "mangowc>=0"
     ],
     "restricted": false,
-    "revision": 4,
+    "revision": 3,
     "subpackages": [],
-    "version": "0.18.3"
+    "version": "0.19.2"
   },
   {
     "archs": [
@@ -3319,7 +3319,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:6b2ce9510216ff8ad186fdd8ee0a80360d3e4362e96cce87b757580e929cc98f"
+      "sha256:e57235a7cd25b19a2a7fa492011dc4e892bd27860f0bba681056996e9fa65c6e"
     ],
     "depends": [
       "gtk+3",
@@ -3350,7 +3350,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "16.0.2"
+    "version": "16.0.3"
   },
   {
     "archs": [
@@ -3359,7 +3359,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:aa6bd00452588597f50e8ca2f02bb91e9c295c4f01b0ae907354552e7428e7ab"
+      "sha256:2fd44cb7c8f284ec03c98d0b8a519db49666f0a155c769792cce8c7ebf08174d"
     ],
     "depends": [
       "wireguard-tools"
@@ -3385,9 +3385,9 @@
       "mullvad-vpn-bin>=0"
     ],
     "restricted": false,
-    "revision": 3,
+    "revision": 1,
     "subpackages": [],
-    "version": "2026.5"
+    "version": "2026.6"
   },
   {
     "archs": [
@@ -3880,7 +3880,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:9ddd18e3faf64eaeccf6a0fcbc96a5c7a14520ae5fd5b61e5be51d894f478b47"
+      "sha256:452912288f934d1771bd5bd0d8611ba3a6adc3db3ac3333c37facf373770ba66"
     ],
     "depends": [
       "ripgrep"
@@ -3904,7 +3904,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.4.1"
+    "version": "2.4.2"
   },
   {
     "archs": [
@@ -3913,7 +3913,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:22fa88884dec3fdbd29e90cba9912fcff6fb57a60b1bdc1a6c189c61a6b0a870"
+      "sha256:9f267beb0d6264d0326c888616d2a5a81461acb847de1c44a5a3178b3049b89a"
     ],
     "depends": [],
     "distfiles": [
@@ -3933,7 +3933,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.5.2"
+    "version": "2.5.3"
   },
   {
     "archs": [
@@ -5034,7 +5034,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:31715b643d380cc295ea4bd0b7e14815ca915bb79e76f1c38a67233c7ba783f1"
+      "sha256:09fe48b473bdfb94ec6c1b2148b11e574535fe147012734eb742516cb5128586"
     ],
     "depends": [
       "gtk4",
@@ -5069,9 +5069,9 @@
       "serein-bin>=0"
     ],
     "restricted": false,
-    "revision": 2,
+    "revision": 1,
     "subpackages": [],
-    "version": "1.0.0pre20261111.86"
+    "version": "1.0.0pre20261126.105"
   },
   {
     "archs": [
@@ -5632,7 +5632,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:d5624a8371cfbbc64b367a14b399ce0d75f924e32fcc69e3eb957b7f5774f795"
+      "sha256:3afcf731c3fc141d6cf4dfb34224687e1e2ffcdb4ac52f622e69be831d7cc165"
     ],
     "depends": [
       "dbus",
@@ -5672,7 +5672,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 18,
+    "revision": 19,
     "subpackages": [],
     "version": "0.1.0"
   },
@@ -5683,7 +5683,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:da8107e57890c366d9d4fda449016d809148ee93f98560317879f6832c57ca14"
+      "sha256:ce784d80cce5117b387c96310d3322327a54d5e6fc4dba1c1874f179d341082c"
     ],
     "depends": [
       "gtk+3",
@@ -5728,7 +5728,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "4.0.0"
+    "version": "4.0.2"
   },
   {
     "archs": [
@@ -5766,7 +5766,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:ddddd9b50d3075ff2e9f298605fe1a90aec7dc9804ae0bfeea1f55ab7928850d"
+      "sha256:a7cf16d453d26d3401350c27b8d34d8e35a0af68027df95139750b8b7c9e3df9"
     ],
     "depends": [
       "gtk+3",
@@ -5800,7 +5800,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.7.0"
+    "version": "1.7.2"
   },
   {
     "archs": [
@@ -5870,7 +5870,7 @@
     "build_style": "cargo",
     "checkdepends": [],
     "checksum": [
-      "sha256:ce3f99db8b716e8eed27bccdafb6441f051dd1d49885019c21ab2a9f144b5d2c"
+      "sha256:c98cd433872e30de57c3b48756ec1177404f07ebd7f65a4bd9116d7310240841"
     ],
     "depends": [
       "pipewire",
@@ -5903,7 +5903,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.3.1"
+    "version": "1.3.2"
   },
   {
     "archs": [
@@ -5912,7 +5912,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:6fd8b14600f2a8ddb8b4833d8bf288f3dc4c34b2878d2c6c3fec7e16c81023bc"
+      "sha256:7acdaf01a1d7a27c55828156ec3fdbe75b8e0809070fecd10de022c4982a0f16"
     ],
     "depends": [
       "libXtst",
@@ -5926,7 +5926,7 @@
       "desktop-file-utils"
     ],
     "distfiles": [
-      "https://vscode.download.prss.microsoft.com/dbazure/download/stable/8a14f0cc1b08d531eb83255ea3764ae22aa932b5/code-stable-x64-1794902874.tar.gz"
+      "https://vscode.download.prss.microsoft.com/dbazure/download/stable/${_commit}/code-stable-x64-${_timestamp}.tar.gz>${pkgname}-${version}.tar.gz"
     ],
     "format_version": 1,
     "hostmakedepends": [
@@ -5946,7 +5946,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.147.0"
+    "version": "1.148.0"
   },
   {
     "archs": [
@@ -6044,7 +6044,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:bb4c71d08a8d3ef80e5a35334f86e82274b6e4d5f8bcaa25add82a0c24f67b0c"
+      "sha256:989d554607b2ac8bcec20c892faf96b3cd55db7c9ccb4bc0c28c45bd59c15e62"
     ],
     "depends": [
       "alsa-lib",
@@ -6078,7 +6078,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "26.11.7"
+    "version": "26.11.8"
   },
   {
     "archs": [
@@ -6133,7 +6133,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:9a27a51ede9cb24f5ffbc830db890c380700f328248b94351bd48e9811dbf2f4"
+      "sha256:25890b93576c753385e549548f60dd27d270768d047d1cd2c0fa550619d0e64b"
     ],
     "depends": [],
     "distfiles": [
@@ -6151,9 +6151,9 @@
       "windscribe-desktop-bin>=0"
     ],
     "restricted": false,
-    "revision": 4,
+    "revision": 1,
     "subpackages": [],
-    "version": "2.24.12"
+    "version": "2.25.8"
   },
   {
     "archs": [

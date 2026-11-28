@@ -280,3 +280,37 @@ class SereinReleaseBackend(BaseDetectorBackend):
             source_type="serein_release",
             extra={"tag": orig_tag},
         )
+
+
+class VscodeApiBackend(BaseDetectorBackend):
+    """Query Microsoft VS Code update API and extract version + _commit/_ts."""
+
+    def detect_latest(
+        self,
+        template_data: TemplateData,
+        rule: Optional[PackageRule] = None,
+        etag_cache: Optional[dict] = None,
+    ) -> Optional[DetectionResult]:
+        url = (rule.url if rule and rule.url else None) or (
+            "https://update.code.visualstudio.com/api/update/linux-x64/stable/latest"
+        )
+        body = _http_get_text(url)
+        if not body:
+            return None
+        try:
+            data = json.loads(body)
+            ver = str(data.get("name", "")).strip()
+            dl = str(data.get("url", "")).strip()
+        except Exception:
+            return None
+
+        m = re.search(r'/stable/([0-9a-f]+)/code-stable-x64-(\d+)\.tar\.gz', dl)
+        if not m or not ver:
+            return None
+
+        return DetectionResult(
+            latest_version=ver,
+            download_url=dl,
+            source_type="vscode_api",
+            extra={"named_vars": {"_commit": m.group(1), "_timestamp": m.group(2)}},
+        )
