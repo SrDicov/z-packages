@@ -44,13 +44,13 @@ class RegexBackend(BaseDetectorBackend):
         if r"\K" in pattern:
             parts = pattern.split(r"\K", 1)
             try:
-                compiled_re = re.compile(f"(?:{parts[0]})({parts[1]})")
+                compiled_re = re.compile(f"(?:{parts[0]})({parts[1]})", re.MULTILINE)
             except Exception:
                 pass
 
         if compiled_re is None:
             try:
-                compiled_re = re.compile(pattern)
+                compiled_re = re.compile(pattern, re.MULTILINE)
             except Exception:
                 return None
 

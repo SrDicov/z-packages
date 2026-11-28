@@ -91,7 +91,12 @@ class GitHubBackend(BaseDetectorBackend):
                     elif m.groups():
                         ver = m.group(1)
                     if ver:
-                        return ver.replace("_", ".").replace("-", "."), named_vars
+                        norm_ver = ver.replace("_", ".").replace("-", ".")
+                        if rule.backend == "waveform-debs-asset":
+                            nv = dict(named_vars) if named_vars else {}
+                            nv.setdefault("_debver", norm_ver)
+                            return f"2026.{norm_ver}", nv
+                        return norm_ver, named_vars
 
             if rule and rule.options.get("version_regex"):
                 v_pat = rule.options.get("version_regex")
@@ -105,7 +110,12 @@ class GitHubBackend(BaseDetectorBackend):
                     elif m_tag.groups():
                         ver = m_tag.group(1)
                     if ver:
-                        return ver.replace("_", ".").replace("-", "."), named_vars
+                        norm_ver = ver.replace("_", ".").replace("-", ".")
+                        if rule.backend == "waveform-debs-asset":
+                            nv = dict(named_vars) if named_vars else {}
+                            nv.setdefault("_debver", norm_ver)
+                            return f"2026.{norm_ver}", nv
+                        return norm_ver, named_vars
 
             return None, None
 

@@ -1,7 +1,9 @@
 # Declarative Package Update Rules for autopkg-engine
 exclude:
   - "aquamarine"
+  - "falcond"
   - "fcitx5-mozc-ut"
+  - "horizon-launcher"
   - "hypr-dynamic-cursors"
   - "hyprglass"
   - "hyprgraphics"
@@ -19,6 +21,8 @@ exclude:
   - "neko-base"
   - "neko-icons"
   - "neko-themes"
+  - "nvidia-610-nonfree"
+  - "nvidia-open-620"
   - "pavoldcontrol"
   - "pavoldcontrol-git"
   - "ryoku-desktop-hyprland"
@@ -247,13 +251,13 @@ packages:
     url: "https://api.github.com/repos/Neko-Void-Linux/Neko-Wizard/releases/tags/debs"
     pattern: "^waveform14_([0-9.]+)_amd64\\.deb$"
   windscribe-desktop:
-    backend: "codeberg-release-asset"
-    url: "https://codeberg.org/api/v1/repos/Neko-Void/Windscribe-void/releases"
-    pattern: "^windscribe_([0-9.]+)_amd64\\.deb$"
+    backend: "github_api"
+    url: "https://github.com/Windscribe/Desktop-App"
+    pattern: "^windscribe_([0-9]+(?:\\.[0-9]+)+)_amd64\\.deb$"
   windscribe-desktop-bin:
-    backend: "codeberg-release-asset"
-    url: "https://codeberg.org/api/v1/repos/Neko-Void/Windscribe-void/releases"
-    pattern: "^windscribe_([0-9.]+)_amd64\\.deb$"
+    backend: "github_api"
+    url: "https://github.com/Windscribe/Desktop-App"
+    pattern: "^windscribe_([0-9]+(?:\\.[0-9]+)+)_amd64\\.deb$"
   zig-nk:
     backend: "json-keys"
     url: "https://ziglang.org/download/index.json"
@@ -312,7 +316,7 @@ packages:
     options:
       allow_prerelease: true
   mesa-amber:
-    backend: "github_release-asset-regex"
+    backend: "github-release-asset-regex"
     url: "https://api.github.com/repos/Neko-Void-Linux/mesa-amber/releases"
     pattern: "^mesa-amber-([0-9]+(?:\\.[0-9]+)+)-[0-9]+-linux-x86_64\\.tar\\.xz$"
   Neko-Wizard:
@@ -365,3 +369,18 @@ packages:
     backend: "git_tags"
     url: "https://gitlab.gnome.org/GNOME/gdk-pixbuf.git"
     pattern: "^(2\\.44\\.[0-9]+)$"
+  geforcenow:
+    backend: "ostree-ref"
+    url: "https://international.download.nvidia.com/GFNLinux/flatpak/geforcenow_repo/refs/heads/app/com.nvidia.geforcenow/x86_64/master"
+  labwc-singularity:
+    backend: "git_commits"
+    url: "https://github.com/singularityos-lab/labwc.git"
+    options:
+      branch: "master"
+  vouru:
+    backend: "git_tags"
+    url: "https://github.com/Neko-Void-Linux/vouru.git"
+  niri-settings:
+    backend: "git_tags"
+    url: "https://github.com/Neko-Void-Linux/niri-settings.git"
+    pattern: "^([0-9]+(?:\\.[0-9]+)*)$"

@@ -215,6 +215,9 @@ def cmd_plan(args: argparse.Namespace) -> int:
                 tmpl = TemplateEditor.parse_file(tmpl_path)
             except Exception:
                 continue
+            if tmpl.broken:
+                logger.info("State-diff: skipping broken package %s (%s)", p, tmpl.broken)
+                continue
             local_ver = f"{tmpl.version}_{tmpl.revision}"
             remote_entry = index_data.get(p)
             if not remote_entry:
@@ -239,21 +242,23 @@ def cmd_plan(args: argparse.Namespace) -> int:
     ordered = planner.plan_build_order(to_update)
 
     target_arch = getattr(args, "arch", None)
-    if target_arch:
-        from builder.runner import is_arch_supported
-        filtered = []
-        for p in ordered:
-            tmpl_path = adapter.get_template_path(p)
-            if tmpl_path:
-                try:
-                    tmpl = TemplateEditor.parse_file(tmpl_path)
-                    if not is_arch_supported(tmpl.archs, target_arch):
-                        logger.info("Skipping %s in plan: arch %s not supported", p, target_arch)
-                        continue
-                except Exception:
-                    pass
-            filtered.append(p)
-        ordered = filtered
+    from builder.runner import is_arch_supported
+    filtered = []
+    for p in ordered:
+        tmpl_path = adapter.get_template_path(p)
+        if tmpl_path:
+            try:
+                tmpl = TemplateEditor.parse_file(tmpl_path)
+                if tmpl.broken:
+                    logger.info("Skipping %s in plan: marked broken (%s)", p, tmpl.broken)
+                    continue
+                if target_arch and not is_arch_supported(tmpl.archs, target_arch):
+                    logger.info("Skipping %s in plan: arch %s not supported", p, target_arch)
+                    continue
+            except Exception:
+                pass
+        filtered.append(p)
+    ordered = filtered
 
     if args.limit and args.limit > 0:
         ordered = ordered[:args.limit]
@@ -304,6 +309,8 @@ def cmd_update(args: argparse.Namespace) -> int:
                     tag_val = cand.extra["tag"]
                 if cand.extra and cand.extra.get("named_vars"):
                     extra_vars.update(cand.extra["named_vars"])
+                if new_version == tmpl.version and tag_val:
+                    effective_revision = max(args.revision, tmpl.revision + 1)
         else:
             logger.info("Package %s is already up-to-date (%s)", args.pkgname, tmpl.version)
             return 0
@@ -318,16 +325,11 @@ def cmd_update(args: argparse.Namespace) -> int:
         computed: List[str] = []
         streaming_ok = True
         distfiles_to_resolve = tmpl.raw_distfiles if tmpl.raw_distfiles else tmpl.distfiles
+        vars_dict = TemplateEditor.resolve_vars_for_version(
+            tmpl, new_version, extra_vars
+        )
         for i, df_url in enumerate(distfiles_to_resolve):
             clean_url = df_url.split(">")[0].strip()
-            vars_dict = {
-                **TemplateEditor.DEFAULT_SITE_VARS,
-                **extra_vars,
-                "pkgname": tmpl.pkgname,
-                "version": new_version,
-            }
-            if tag_val:
-                vars_dict["_tag"] = tag_val
             resolved_url = TemplateEditor.expand_bash_vars(clean_url, vars_dict)
 
             # If unresolved bash variables remain, fallback to expanded distfiles
@@ -519,14 +521,16 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     import subprocess
     from concurrent.futures import ThreadPoolExecutor, as_completed
 
+    from builder.runner import is_arch_supported
+
     adapter = RepoAdapter(args.repo)
     packages = args.packages if getattr(args, "packages", None) else adapter.list_packages()
 
     logger.info("Running autopkg doctor across %d packages in %s...", len(packages), adapter.root_dir)
 
+    target_arch = getattr(args, "arch", "x86_64") or "x86_64"
     repodata_index: Optional[dict] = None
     if getattr(args, "check_binrepo", None):
-        target_arch = getattr(args, "arch", "x86_64") or "x86_64"
         logger.info("Fetching remote binary repodata from %s (arch: %s)...", args.check_binrepo, target_arch)
         repodata_index = fetch_repodata_from_github(args.check_binrepo, arch=target_arch)
 
@@ -588,10 +592,14 @@ def cmd_doctor(args: argparse.Namespace) -> int:
                 for df in tmpl.distfiles:
                     clean_url = df.split(">")[0].strip()
                     if not verify_distfile_url(clean_url, timeout=12):
-                        issues.append(f"Distfile URL unreachable (non-200/404): {clean_url}")
+                        if tmpl.broken:
+                            warnings.append(f"Broken template distfile unreachable: {clean_url} ({tmpl.broken})")
+                        else:
+                            issues.append(f"Distfile URL unreachable (non-200/404): {clean_url}")
 
             # 7. Check binary repo state
             if repodata_index is not None:
+                arch_supported = is_arch_supported(tmpl.archs, target_arch)
                 # Check if package is trapped in stage.plist
                 if hasattr(repodata_index, "stage_plist") and pkgname in repodata_index.stage_plist:
                     issues.append(
@@ -609,18 +617,29 @@ def cmd_doctor(args: argparse.Namespace) -> int:
                         f"but is MISSING from {target_arch}-repodata index.plist"
                     )
                 elif plist_entry and not asset_entry:
-                    issues.append(
-                        f"CRITICAL: Package exists in {target_arch}-repodata index.plist "
-                        f"but .xbps asset is missing from release"
-                    )
+                    if tmpl.broken:
+                        warnings.append(
+                            f"Broken template exists in {target_arch}-repodata index.plist "
+                            f"but .xbps asset is missing from release"
+                        )
+                    else:
+                        issues.append(
+                            f"CRITICAL: Package exists in {target_arch}-repodata index.plist "
+                            f"but .xbps asset is missing from release"
+                        )
                 elif not plist_entry and not asset_entry:
-                    warnings.append(f"Not published in binary repo (local: {local_ver})")
+                    if arch_supported:
+                        if tmpl.broken:
+                            warnings.append(f"Broken package not published in binary repo (local: {local_ver}; {tmpl.broken})")
+                        else:
+                            warnings.append(f"Not published in binary repo (local: {local_ver})")
                 else:
                     remote_pkgver = plist_entry.get("pkgver", "")
                     remote_ver = remote_pkgver[len(pkgname) + 1:] if remote_pkgver.startswith(f"{pkgname}-") else remote_pkgver
                     cmp = DetectionEngine.compare_versions(local_ver, remote_ver, pkgname=pkgname)
                     if cmp > 0:
-                        warnings.append(f"Binary repo outdated: local {local_ver} > remote {remote_ver} (queued for build)")
+                        if arch_supported:
+                            warnings.append(f"Binary repo outdated: local {local_ver} > remote {remote_ver} (queued for build)")
                     elif cmp < 0:
                         issues.append(f"Binary repo ahead of template: remote {remote_ver} > local {local_ver}")
 

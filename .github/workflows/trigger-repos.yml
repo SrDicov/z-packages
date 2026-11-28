@@ -19,7 +19,7 @@ permissions:
 # 40956587585). El guard de abajo evita el dispatch si ya hay un run activo.
 concurrency:
   group: trigger-repos
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   dispatch:
@@ -56,10 +56,19 @@ jobs:
         run: |
           set -e
           for repo in SrDicov/z-repo SrDicov/z-repo-musl; do
+            queued_full=$(gh run list -R "$repo" --workflow autobuild-publish.yml \
+              --json status,event \
+              --jq '[.[]|select(.status=="queued" and (.event=="repository_dispatch" or .event=="schedule" or .event=="push"))]|length')
+            if [ "$queued_full" -gt 0 ]; then
+              echo "skip $repo: queued full state-diff run already pending"
+              continue
+            fi
             active=$(gh run list -R "$repo" --workflow autobuild-publish.yml \
               --json status --jq '[.[]|select(.status!="completed")]|length')
             if [ "$active" -gt 0 ]; then
-              echo "skip $repo: $active run(s) already active"
+              echo "$repo has $active active run(s); queueing full state-diff repository_dispatch"
+              gh api -X POST "repos/$repo/dispatches" \
+                -f event_type=z-packages-update >/dev/null
               continue
             fi
             if [ -n "$PKGS" ]; then

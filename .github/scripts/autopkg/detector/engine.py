@@ -165,11 +165,16 @@ class DetectionEngine:
         else:
             needs_update = self._is_newer_version(detection.latest_version, tmpl_data.version)
 
-            # If template uses custom _tag and already matches detected tag, it is up-to-date
-            if needs_update and detection.extra and detection.extra.get("tag"):
+            # If template uses custom _tag and already matches detected tag, it is up-to-date.
+            # Conversely, for halley-tag where upstream revision lives in _tag (vX.Y.Z-mikuri.N),
+            # a tag change with matching numeric version still warrants a revision bump.
+            if detection.extra and detection.extra.get("tag"):
                 m_tag = re.search(r'^\s*_tag=[\"\'\']?([^\"\'\s#]+)', tmpl_data.raw_content, re.MULTILINE)
-                if m_tag and m_tag.group(1) == detection.extra["tag"]:
-                    needs_update = False
+                if m_tag:
+                    if needs_update and m_tag.group(1) == detection.extra["tag"]:
+                        needs_update = False
+                    elif not needs_update and rule and rule.backend == "halley-tag" and m_tag.group(1) != detection.extra["tag"]:
+                        needs_update = True
 
         if needs_update:
             # 1. Semantic Anti-Garbage Filter
@@ -281,12 +286,9 @@ class DetectionEngine:
         if extra and extra.get("tag"):
             extra_vars["_tag"] = extra["tag"]
 
-        vars_dict = {
-            **TemplateEditor.DEFAULT_SITE_VARS,
-            **extra_vars,
-            "pkgname": tmpl_data.pkgname,
-            "version": candidate_version,
-        }
+        vars_dict = TemplateEditor.resolve_vars_for_version(
+            tmpl_data, candidate_version, extra_vars
+        )
         try:
             return TemplateEditor.expand_bash_vars(primary_raw, vars_dict)
         except Exception:

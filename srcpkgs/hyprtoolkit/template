@@ -17,6 +17,18 @@ homepage="https://github.com/hyprwm/hyprtoolkit"
 distfiles="https://github.com/hyprwm/hyprtoolkit/archive/refs/tags/v${version}.tar.gz"
 checksum=53c41be72af97d9ede274a63c9c1034c58726d862905763ed6e5a564ae42ba6b
 
+post_patch() {
+	local f
+	for f in src/element/rowLayout/RowLayout.cpp \
+		src/element/columnLayout/ColumnLayout.cpp; do
+		if grep -qF '.value_or({ 0, 0 })' "$f"; then
+			vsed -i -e \
+				's/\.value_or({ 0, 0 })/.value_or(Vector2D{ 0, 0 })/g' \
+				"$f"
+		fi
+	done
+}
+
 post_install() {
 	vlicense LICENSE
 }

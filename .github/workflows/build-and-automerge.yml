@@ -2,7 +2,7 @@ name: "Build Verification & Event-Driven Auto-Merge"
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened]
     branches: [master, test-rewind-v4]
     paths:
       - "srcpkgs/**"
@@ -106,34 +106,27 @@ jobs:
     if: success() && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - name: Merge Green PR (Zero Sleep Loop)
+      - name: Merge Green PR (with Base-Branch Retry)
         id: merge
         env:
           GH_TOKEN: ${{ secrets.PR_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           PR_NUM="${{ github.event.pull_request.number }}"
           LABELS=$(gh pr view "$PR_NUM" -R "${{ github.repository }}" --json labels --jq '.labels[].name' 2>/dev/null || true)
-          if echo "$LABELS" | grep -qx "autopkg-update"; then
-            echo "PR #$PR_NUM tiene etiqueta autopkg-update. Fusionando..."
-            gh pr merge "$PR_NUM" -R "${{ github.repository }}" --squash --delete-branch
-            echo "merged=true" >> "$GITHUB_OUTPUT"
-          else
+          if ! echo "$LABELS" | grep -qx "autopkg-update"; then
             echo "PR #$PR_NUM no tiene etiqueta autopkg-update. Saltando fusión automática."
             echo "merged=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
 
-      - name: Explicitly Dispatch Binary Builds to z-repo and z-repo-musl
-        if: steps.merge.outputs.merged == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.PR_TOKEN || secrets.GITHUB_TOKEN }}
-          PKGS: ${{ needs.detect-changes.outputs.packages }}
-        run: |
-          for repo in SrDicov/z-repo SrDicov/z-repo-musl; do
-            echo "Dispatching build for $repo with packages: $PKGS"
-            if [ -n "$PKGS" ]; then
-              gh workflow run autobuild-publish.yml -R "$repo" --ref master -f packages="$PKGS" 2>/dev/null || \
-              gh api -X POST "repos/$repo/dispatches" -f event_type=z-packages-update 2>/dev/null || echo "Could not dispatch to $repo"
-            else
-              gh api -X POST "repos/$repo/dispatches" -f event_type=z-packages-update 2>/dev/null || echo "Could not dispatch to $repo"
+          echo "PR #$PR_NUM tiene etiqueta autopkg-update. Fusionando..."
+          for attempt in 1 2 3 4; do
+            if gh pr merge "$PR_NUM" -R "${{ github.repository }}" --squash --delete-branch; then
+              echo "merged=true" >> "$GITHUB_OUTPUT"
+              exit 0
             fi
+            echo "Intento $attempt de fusión fallido (posible carrera con base branch). Reintentando en 5s..."
+            sleep 5
           done
+          echo "::error::No se pudo fusionar PR #$PR_NUM tras 4 intentos."
+          exit 1

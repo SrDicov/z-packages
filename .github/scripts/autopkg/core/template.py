@@ -39,6 +39,8 @@ class TemplateData:
     shlib_provides: Optional[str] = None
     broken: Optional[str] = None
     subpackages: List[str] = field(default_factory=list)
+    variables: Dict[str, str] = field(default_factory=dict)
+    raw_variables: Dict[str, str] = field(default_factory=dict)
     raw_content: str = ""
     path: Optional[Path] = None
 
@@ -176,6 +178,29 @@ class TemplateEditor:
         return re.sub(r'\$\{([^\}]+)\}|\$([a-zA-Z_][a-zA-Z0-9_]*)', replacer, val)
 
     @classmethod
+    def resolve_vars_for_version(
+        cls,
+        tmpl_data: TemplateData,
+        new_version: str,
+        extra_vars: Optional[Dict[str, str]] = None,
+    ) -> Dict[str, str]:
+        """Build variable map with helper vars re-expanded for new_version."""
+        overrides = dict(extra_vars or {})
+        vars_dict: Dict[str, str] = {
+            **cls.DEFAULT_SITE_VARS,
+            **(tmpl_data.variables or {}),
+            **overrides,
+            "pkgname": tmpl_data.pkgname,
+            "version": new_version,
+        }
+        for k, raw_val in (tmpl_data.raw_variables or {}).items():
+            if k in overrides or k in ("pkgname", "version", "distfiles", "checksum"):
+                continue
+            if "$" in raw_val:
+                vars_dict[k] = cls.expand_bash_vars(raw_val, vars_dict)
+        return vars_dict
+
+    @classmethod
     def parse_string(cls, content: str, path: Optional[Path] = None) -> TemplateData:
         raw_lines = content.splitlines()
         variables: Dict[str, str] = dict(cls.DEFAULT_SITE_VARS)
@@ -256,6 +281,10 @@ class TemplateEditor:
 
         # Discover subpackages
         subpackages = cls.SUBPKG_REGEX.findall(content)
+        tmpl_vars = {
+            k: v for k, v in variables.items()
+            if k not in cls.DEFAULT_SITE_VARS or k in raw_variables
+        }
 
         return TemplateData(
             pkgname=pkgname,
@@ -275,6 +304,8 @@ class TemplateEditor:
             shlib_provides=shlib_provides,
             broken=broken,
             subpackages=subpackages,
+            variables=tmpl_vars,
+            raw_variables=raw_variables,
             raw_content=content,
             path=path,
         )
