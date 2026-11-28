@@ -5053,7 +5053,7 @@
       "dbus"
     ],
     "distfiles": [
-      "https://github.com/ViceVerse-cz/Serein/releases/download/v1.0.0-nightly.20261111.86/serein-v1.0.0-nightly.20261111.86-Linux-X64.AppImage"
+      "https://github.com/ViceVerse-cz/Serein/releases/download/${_tag}/serein-${_tag}-Linux-X64.AppImage"
     ],
     "format_version": 1,
     "hostmakedepends": [
