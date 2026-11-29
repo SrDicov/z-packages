@@ -3031,7 +3031,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:3d88351e39172b1b258285e35f76950daeb2f6f89f061ab88ec597c375aadc7c"
+      "sha256:bc123267e0426a4578b05c1d8bd4d4cd6f172ec6d8033a1718c4cb8966ee6001"
     ],
     "depends": [
       "glycin-loaders",
@@ -3077,7 +3077,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 23,
+    "revision": 24,
     "subpackages": [],
     "version": "0.1.0"
   },
@@ -5634,7 +5634,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:239957a7eed778463905f024e8a3b921b1b130083c5cd248fce9a59a378b29b4"
+      "sha256:80c7436a5e50733dd8b08ec391a0466dcdba7a802847078a31d9baf2b23858b0"
     ],
     "depends": [
       "dbus",
@@ -5674,7 +5674,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 21,
+    "revision": 22,
     "subpackages": [],
     "version": "0.1.0"
   },
