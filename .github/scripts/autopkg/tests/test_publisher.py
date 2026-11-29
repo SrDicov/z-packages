@@ -266,6 +266,35 @@ class TestPublisher(unittest.TestCase):
         self.assertEqual(final_index["trapped-pkg"]["pkgver"], "trapped-pkg-2.0_1")
         self.assertIn("test-pkg", final_index)
 
+    def test_key_metadata_matches_xbps_fingerprint_without_ssh_keygen(self):
+        """Verify pure-Python RSA fingerprint matches ssh-keygen/xbps and XML-escapes signature-by."""
+        import plistlib
+        import shutil
+        from unittest import mock
+
+        privkey_path = self.root / "privkey.pem"
+        subprocess.run(["openssl", "genrsa", "-out", str(privkey_path), "2048"], check=True, capture_output=True)
+
+        indexer = RepoIndexer(self.root, arch="x86_64", signed_by="Test Signer <test@example.com>")
+        with mock.patch("publisher.indexer.shutil.which", return_value=None):
+            key_info = indexer._generate_key_metadata(privkey_path, "repo.pub")
+
+        self.assertIsNotNone(key_info)
+        self.assertEqual(key_info.bits, 2048)
+        self.assertTrue(key_info.plist_path.is_file())
+        parsed = plistlib.loads(key_info.plist_path.read_bytes())
+        self.assertTrue(parsed["public-key"].startswith(b"-----BEGIN PUBLIC KEY-----"))
+        self.assertEqual(parsed["public-key-size"], 2048)
+        self.assertEqual(parsed["signature-by"], "Test Signer <test@example.com>")
+
+        if shutil.which("ssh-keygen"):
+            ssh_out = subprocess.check_output(
+                f"ssh-keygen -i -m PKCS8 -f {key_info.pubkey_path} | ssh-keygen -lf - -E md5",
+                shell=True,
+                text=True,
+            ).split()
+            self.assertEqual(key_info.fingerprint, ssh_out[1].removeprefix("MD5:"))
+
 
 if __name__ == "__main__":
     unittest.main()

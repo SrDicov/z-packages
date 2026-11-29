@@ -18,6 +18,7 @@ import os
 import plistlib
 import re
 import shutil
+import struct
 import subprocess
 import tarfile
 from collections import defaultdict
@@ -227,12 +228,66 @@ class RepoIndexer:
 
         return key_info
 
+    @staticmethod
+    def _rsa_pubkey_fingerprint(pub_bytes: bytes) -> Optional[Tuple[str, int]]:
+        """Compute RFC 4253 / XBPS MD5 fingerprint and bit size from PKCS#8 RSA PEM."""
+        try:
+            lines = [
+                ln.strip()
+                for ln in pub_bytes.splitlines()
+                if ln.strip() and not ln.startswith(b"-----")
+            ]
+            spki_der = base64.b64decode(b"".join(lines))
+
+            def read_tlv(buf: bytes, pos: int) -> Tuple[int, bytes, int]:
+                tag = buf[pos]
+                pos += 1
+                length = buf[pos]
+                pos += 1
+                if length & 0x80:
+                    nbytes = length & 0x7F
+                    length = int.from_bytes(buf[pos:pos + nbytes], "big")
+                    pos += nbytes
+                return tag, buf[pos:pos + length], pos + length
+
+            def to_mpint(raw_int: bytes) -> bytes:
+                val = int.from_bytes(raw_int, "big")
+                if val == 0:
+                    return b""
+                out = val.to_bytes((val.bit_length() + 7) // 8, "big")
+                return (b"\x00" + out) if (out[0] & 0x80) else out
+
+            def ssh_str(data: bytes) -> bytes:
+                return struct.pack(">I", len(data)) + data
+
+            tag, seq_val, _ = read_tlv(spki_der, 0)
+            if tag != 0x30:
+                return None
+            _, _, p = read_tlv(seq_val, 0)
+            tag, bitstr, _ = read_tlv(seq_val, p)
+            if tag != 0x03 or not bitstr or bitstr[0] != 0:
+                return None
+            tag, rsa_seq, _ = read_tlv(bitstr[1:], 0)
+            if tag != 0x30:
+                return None
+            t_n, n_bytes, p2 = read_tlv(rsa_seq, 0)
+            t_e, e_bytes, _ = read_tlv(rsa_seq, p2)
+            if t_n != 0x02 or t_e != 0x02:
+                return None
+
+            bits = int.from_bytes(n_bytes, "big").bit_length()
+            wire = ssh_str(b"ssh-rsa") + ssh_str(to_mpint(e_bytes)) + ssh_str(to_mpint(n_bytes))
+            digest = hashlib.md5(wire).hexdigest()
+            fp = ":".join(digest[i:i + 2] for i in range(0, 32, 2))
+            return fp, bits
+        except Exception:
+            return None
+
     def _generate_key_metadata(self, privkey_path: Path, pubkey_name: str) -> Optional[KeyInfo]:
         """Derive public key in PEM, compute MD5 fingerprint, and generate <fp>.plist."""
         pubkey_path = self.binpkgs_dir / pubkey_name
 
         try:
-            # openssl pkey -in privkey -pubout -out pubkey
             res = subprocess.run(
                 ["openssl", "pkey", "-in", str(privkey_path), "-pubout"],
                 stdout=subprocess.PIPE,
@@ -242,44 +297,49 @@ class RepoIndexer:
             pub_bytes = res.stdout
             pubkey_path.write_bytes(pub_bytes)
 
-            # Compute MD5 fingerprint matching ssh-keygen / xbps format
-            # xbps uses the RSA public key's MD5 fingerprint in format: xx:yy:zz:...
-            # Derived via: ssh-keygen -i -m PKCS8 -f pub.pem | ssh-keygen -lf - -E md5
-            p1 = subprocess.Popen(
-                ["ssh-keygen", "-i", "-m", "PKCS8", "-f", str(pubkey_path)],
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-            )
-            p2 = subprocess.Popen(
-                ["ssh-keygen", "-lf", "-", "-E", "md5"],
-                stdin=p1.stdout,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-            )
-            if p1.stdout:
-                p1.stdout.close()
-            if p1.stderr:
-                p1.stderr.close()
-            out, _ = p2.communicate()
-            p1.wait()
+            fingerprint = ""
+            bits = 0
 
-            # Output is like: "2048 MD5:12:34:56:... no (RSA)"
-            parts = out.strip().split()
-            bits = int(parts[0]) if parts else 2048
-            fp_raw = parts[1] if len(parts) > 1 else ""
-            if fp_raw.startswith("MD5:"):
-                fingerprint = fp_raw[4:]
-            else:
-                fingerprint = fp_raw
+            # Primary pure-Python RFC 4253 computation (works in minimal containers without openssh)
+            parsed = self._rsa_pubkey_fingerprint(pub_bytes)
+            if parsed is not None:
+                fingerprint, bits = parsed
+            elif shutil.which("ssh-keygen"):
+                p1 = subprocess.Popen(
+                    ["ssh-keygen", "-i", "-m", "PKCS8", "-f", str(pubkey_path)],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                )
+                p2 = subprocess.Popen(
+                    ["ssh-keygen", "-lf", "-", "-E", "md5"],
+                    stdin=p1.stdout,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                )
+                if p1.stdout:
+                    p1.stdout.close()
+                if p1.stderr:
+                    p1.stderr.close()
+                out, _ = p2.communicate()
+                p1.wait()
+                parts = out.strip().split()
+                bits = int(parts[0]) if parts and parts[0].isdigit() else 0
+                fp_raw = parts[1] if len(parts) > 1 else ""
+                fingerprint = fp_raw[4:] if fp_raw.startswith("MD5:") else fp_raw
 
             if not fingerprint:
-                raise ValueError("Could not extract fingerprint from ssh-keygen")
+                logger.warning("Falling back to MD5 of public SPKI DER for non-RSA key")
+                der_bytes = self._pem_to_der(pub_bytes.decode("utf-8", errors="replace"))
+                if not der_bytes:
+                    return None
+                md5_hex = hashlib.md5(der_bytes).hexdigest()
+                fingerprint = ":".join(md5_hex[i:i + 2] for i in range(0, len(md5_hex), 2))
+                bits = bits or 4096
 
-            # Generate <fingerprint>.plist
             plist_data = {
                 "public-key": pub_bytes,
-                "public-key-size": bits,
+                "public-key-size": bits or 4096,
                 "signature-by": self.signed_by,
             }
             plist_path = self.binpkgs_dir / f"{fingerprint}.plist"
@@ -291,33 +351,12 @@ class RepoIndexer:
                 pubkey_path=pubkey_path,
                 fingerprint=fingerprint,
                 plist_path=plist_path,
-                bits=bits,
+                bits=bits or 4096,
                 signed_by=self.signed_by,
             )
         except Exception as e:
-            logger.warning("Falling back to internal python fingerprint derivation: %s", e)
-            # Internal fallback: hash the raw DER bytes
-            der_bytes = self._pem_to_der(privkey_path.read_text(encoding="utf-8"))
-            if der_bytes:
-                md5_hex = hashlib.md5(der_bytes).hexdigest()
-                fingerprint = ":".join(md5_hex[i:i+2] for i in range(0, len(md5_hex), 2))
-                plist_path = self.binpkgs_dir / f"{fingerprint}.plist"
-                plist_data = {
-                    "public-key": pubkey_path.read_bytes() if pubkey_path.is_file() else b"",
-                    "public-key-size": 2048,
-                    "signature-by": self.signed_by,
-                }
-                with open(plist_path, "wb") as f:
-                    plistlib.dump(plist_data, f, fmt=plistlib.FMT_XML)
-                return KeyInfo(
-                    privkey_path=privkey_path,
-                    pubkey_path=pubkey_path,
-                    fingerprint=fingerprint,
-                    plist_path=plist_path,
-                    bits=2048,
-                    signed_by=self.signed_by,
-                )
-        return None
+            logger.error("Failed to generate key metadata: %s", e)
+            return None
 
     @staticmethod
     def _pem_to_der(pem_str: str) -> Optional[bytes]:
