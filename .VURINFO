@@ -6370,7 +6370,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:dde4b4e44002128c2ff3efc56074e671c24effe56fd192ab2eee3972541e1a2d"
+      "sha256:22190b923a53ef564d2372eb03855f327c73612b827dfa9f0a2f958611efaefd"
     ],
     "depends": [
       "desktop-file-utils",
@@ -6399,7 +6399,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.24.3b"
+    "version": "1.25b"
   },
   {
     "archs": [
