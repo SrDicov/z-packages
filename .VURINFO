@@ -796,9 +796,7 @@
     ],
     "format_version": 1,
     "hostmakedepends": [
-      "zig-nk",
-      "git",
-      "ca-certificates"
+      "zig-nk"
     ],
     "maintainer": "Orphaned <orphan@voidlinux.org>",
     "makedepends": [],
