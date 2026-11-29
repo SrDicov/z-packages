@@ -40,16 +40,21 @@ jobs:
           if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
             pkgs=""
           else
-            pkgs=$(git diff --name-only "$before" "$after" -- srcpkgs \
+            changed=$(git diff --name-only "$before" "$after" -- srcpkgs \
               | awk -F/ '$1 == "srcpkgs" && $2 != "" {print $2}' \
-              | sort -u \
-              | while read -r p; do if [ -f "srcpkgs/$p/template" ]; then echo "$p"; fi; done \
-              | tr '\n' ' ')
+              | sort -u)
+            if [ -n "$changed" ]; then
+              pkgs=$(python3 .github/scripts/autopkg/cli.py plan \
+                --repo . --all --limit 0 $changed | tr '\n' ' ' | xargs || true)
+            else
+              pkgs=""
+            fi
           fi
           echo "pkgs=$pkgs" >> "$GITHUB_OUTPUT"
           echo "Paquetes cambiados: ${pkgs:-<ninguno>}"
 
       - name: Disparar z-repo y z-repo-musl
+        if: github.event_name == 'workflow_dispatch' || steps.changed.outputs.pkgs != ''
         env:
           GH_TOKEN: ${{ secrets.PR_TOKEN }}
           PKGS: ${{ steps.changed.outputs.pkgs }}
