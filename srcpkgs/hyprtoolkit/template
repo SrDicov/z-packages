@@ -18,15 +18,10 @@ distfiles="https://github.com/hyprwm/hyprtoolkit/archive/refs/tags/v${version}.t
 checksum=7dc82a531537fd068f51110fa49c4cab01f3419d9e2cb8c2c2f2e8c49e26bcde
 
 post_patch() {
-	local f
-	for f in src/element/rowLayout/RowLayout.cpp \
-		src/element/columnLayout/ColumnLayout.cpp; do
-		if grep -qF '.value_or({ 0, 0 })' "$f"; then
-			vsed -i -e \
-				's/\.value_or({ 0, 0 })/.value_or(Vector2D{ 0, 0 })/g' \
-				"$f"
-		fi
-	done
+	vsed -i -e \
+		's/\.value_or\(\{ 0, 0 \}\)/.value_or(Vector2D{ 0, 0 })/g' \
+		src/element/rowLayout/RowLayout.cpp \
+		src/element/columnLayout/ColumnLayout.cpp
 }
 
 post_install() {
