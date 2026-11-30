@@ -1465,7 +1465,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:0527fe3fec945b3463f14d7b61a6ff12f76215b9e5d3ba338a677d0c20c92cb8"
+      "sha256:f294c3d7132e416218aedb02197dcdccee8d665be43cc4dfe47698866bdb6490"
     ],
     "depends": [
       "gtk+3",
@@ -1509,9 +1509,9 @@
       "hydra-launcher-bin>=0"
     ],
     "restricted": false,
-    "revision": 2,
+    "revision": 1,
     "subpackages": [],
-    "version": "4.4.1"
+    "version": "4.4.2"
   },
   {
     "archs": [
