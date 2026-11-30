@@ -1,7 +1,7 @@
 # Template file for 'hydra-launcher'
 pkgname=hydra-launcher
-version=4.4.1
-revision=2
+version=4.4.2
+revision=1
 archs="x86_64"
 create_wrksrc=yes
 hostmakedepends="bsdtar"
@@ -14,7 +14,7 @@ maintainer="ANOMALI0x00 <SrDicov@gmail.com>"
 license="MIT"
 homepage="https://github.com/hydralauncher/hydra"
 distfiles="https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher_${version}_amd64.deb"
-checksum=0527fe3fec945b3463f14d7b61a6ff12f76215b9e5d3ba338a677d0c20c92cb8
+checksum=f294c3d7132e416218aedb02197dcdccee8d665be43cc4dfe47698866bdb6490
 provides="hydra-launcher-bin-${version}_${revision}"
 replaces="hydra-launcher-bin>=0"
 nostrip=yes
