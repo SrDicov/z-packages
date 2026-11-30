@@ -5634,7 +5634,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:9ce251f70a468e17c5b5609e4822e450c47d1cdef3721f8e7fc130c55debbe70"
+      "sha256:be20e3a4d7848057508d95d8e779d536f0abe5d255b91f19034c31e1c5e220e9"
     ],
     "depends": [
       "dbus",
@@ -5674,7 +5674,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 23,
+    "revision": 24,
     "subpackages": [],
     "version": "0.1.0"
   },
