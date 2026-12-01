@@ -6,7 +6,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:f9c0a195b2469d87d8c62a2e3e1ee5918638d0398149dabcc56e750d502eba37"
+      "sha256:fdd0e4cb6b9c1e30357dde7e058f8ccf620f8192a0795aa2abf94416958d7844"
     ],
     "depends": [
       "hicolor-icon-theme",
@@ -37,7 +37,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "9.05.005"
+    "version": "9.05.007"
   },
   {
     "archs": [
