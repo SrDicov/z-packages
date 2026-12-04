@@ -1210,7 +1210,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:38a4e52851c02b990def651d5bb424319072e2114aeb2c22f440301358fb7484"
+      "sha256:4c4ec2ad9965a702728da254d03144c5f2347317bf83f49b0388314dd6aaae90"
     ],
     "depends": [],
     "distfiles": [
@@ -1243,7 +1243,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.3.10"
+    "version": "1.3.11"
   },
   {
     "archs": [
