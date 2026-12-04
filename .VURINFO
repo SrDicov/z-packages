@@ -2572,7 +2572,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:839e9149df5d0e6e75a3250f187a4bf189800b8d500558de0ab07f19f64b3317"
+      "sha256:06a98bbe3ef485b673f79c7a03919352ea974e448bbfe575544a9243cd585806"
     ],
     "depends": [],
     "distfiles": [
@@ -2588,7 +2588,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 4,
+    "revision": 5,
     "subpackages": [],
     "version": "2026.3"
   },
