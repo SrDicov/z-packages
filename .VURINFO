@@ -3882,7 +3882,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
+      "sha256:51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d940fdff"
     ],
     "depends": [
       "ripgrep"
@@ -3906,7 +3906,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.4.3"
+    "version": "2.4.5"
   },
   {
     "archs": [
