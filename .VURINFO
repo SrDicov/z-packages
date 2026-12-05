@@ -683,7 +683,7 @@
     "build_style": "gnu-makefile",
     "checkdepends": [],
     "checksum": [
-      "sha256:30fb2cc7cfb478d00e94909890dd300e0db9b40677eba87e77c75a6bb8a2fb2a"
+      "sha256:1c9eceebe1faff4e471f68bab001b66b69dd5eaa3992247306d5cdacf811e80b"
     ],
     "depends": [
       "fuse-overlayfs",
@@ -707,7 +707,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.14.20"
+    "version": "2.14.22"
   },
   {
     "archs": [
