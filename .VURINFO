@@ -4375,7 +4375,7 @@
     "build_style": "python3-module",
     "checkdepends": [],
     "checksum": [
-      "sha256:b914b50bfbdd447a9c5eb09eed2de00475c729e672410f754070de730d117396"
+      "sha256:40340c0a5b139f9d67c6090d15522750cf2c8f9a277d3538ede5f0877b18e541"
     ],
     "depends": [
       "python3",
@@ -4402,7 +4402,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.1.1"
+    "version": "1.1.2"
   },
   {
     "archs": [
