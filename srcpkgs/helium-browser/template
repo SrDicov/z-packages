@@ -1,6 +1,6 @@
 # Template file for 'helium-browser'
 pkgname=helium-browser
-version=0.22.7.1
+version=0.23.0.1
 revision=1
 archs="x86_64"
 short_desc="Private, fast, and honest web browser based on ungoogled-chromium"
@@ -10,7 +10,7 @@ homepage="https://github.com/imputnet/helium-linux"
 _realname="helium"
 
 distfiles="https://github.com/imputnet/helium-linux/releases/download/${version}/${_realname}-${version}-x86_64_linux.tar.xz"
-checksum=793ccefe1c1890230adcd8da7f7b2dc993ebb3ad60cd175921cdc5778207dccd
+checksum=b6b6969a51b22738d598e6353ec86c21f4c69f9bf1308ca3cf18b577ade8fc20
 
 
 
