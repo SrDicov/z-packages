@@ -2169,7 +2169,7 @@
     "build_style": "cmake",
     "checkdepends": [],
     "checksum": [
-      "sha256:f8097938eee51ef82db73ff884f5b0780c251ef1a3c3ea28da0c19d2408013db"
+      "sha256:99003c2402a7be3a1bc0895e2b19cd9d177a5d995e42f649343245a4c49373cb"
     ],
     "depends": [
       "${sourcepkg}>=${version}_${revision}",
@@ -2199,7 +2199,7 @@
         "pkgname": "hyprutils-nk-devel"
       }
     ],
-    "version": "0.14.4"
+    "version": "0.14.5"
   },
   {
     "archs": [
