@@ -1355,7 +1355,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:793ccefe1c1890230adcd8da7f7b2dc993ebb3ad60cd175921cdc5778207dccd"
+      "sha256:b6b6969a51b22738d598e6353ec86c21f4c69f9bf1308ca3cf18b577ade8fc20"
     ],
     "depends": [],
     "distfiles": [
@@ -1375,7 +1375,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.22.7.1"
+    "version": "0.23.0.1"
   },
   {
     "archs": [
