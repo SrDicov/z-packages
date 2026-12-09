@@ -455,7 +455,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:4c0ec8167b4f749cf3dffea6fe078e887824ee32a9afb7b4854b972ef7549ffc"
+      "sha256:b7548bab2bc0d191f11d6e5d6623e2005d35d21db791c4c851ae00815331941e"
     ],
     "depends": [
       "alsa-lib",
@@ -491,7 +491,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.100.62"
+    "version": "1.101.63"
   },
   {
     "archs": [
@@ -573,7 +573,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:d36ae731696996058332c2b03961c19e752e5c33015d425b8068c25f87695aa6"
+      "sha256:cdff488cc528d4ddcf74356d5a809ddd139e8e8d8b7f4cce3e309a439c553871"
     ],
     "depends": [
       "gtk+3",
@@ -635,7 +635,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "26.1201.41126"
+    "version": "26.1204.51411"
   },
   {
     "archs": [
