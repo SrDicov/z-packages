@@ -136,7 +136,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:7e4ab69b1e5074faf438ec66916bc5a1ece3405447fe1d3815b20ebdee4fe07b"
+      "sha256:0f32b62a9fc6a72f65b33f0796e0c4aa1ae199f7a69c0581dec36c5ef92986a0"
     ],
     "depends": [
       "gtk+3",
@@ -179,7 +179,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.38.0"
+    "version": "2.39.0"
   },
   {
     "archs": [
