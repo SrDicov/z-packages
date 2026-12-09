@@ -238,7 +238,7 @@
       "procps-ng"
     ],
     "checksum": [
-      "sha256:ddf57ea15716014513e95284c0c9e483195ce286a84ef00ea486ace80e365c29"
+      "sha256:ccf935a80a7a30064ad976d2f2c16b4d18445fe49dee040ff3b525f001d36b01"
     ],
     "depends": [
       "hicolor-icon-theme",
@@ -266,7 +266,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.20.7"
+    "version": "0.20.9"
   },
   {
     "archs": [
