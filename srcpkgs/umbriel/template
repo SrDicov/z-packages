@@ -5,7 +5,7 @@ revision=25
 _commit=bfb0d7d285a67f59e4dd7cc4abe2faf117d99e3b
 archs="x86_64*"
 build_style=meson
-configure_args="-Dtests=disabled -Dharness=disabled -Dtracy=disabled -Dlocaled=disabled"
+configure_args="-Dtests=disabled -Dharness=disabled -Dtracy=disabled -Dinit=none"
 hostmakedepends="pkg-config wayland-devel"
 makedepends="cairo-devel eudev-libudev-devel jemalloc-devel json-c++ lcms2-devel
  libdisplay-info-devel libdrm-devel libei-devel libinput-devel libxcb-devel
