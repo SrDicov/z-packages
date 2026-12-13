@@ -1,20 +1,21 @@
 # Template file for 'hyprgraphics'
 pkgname=hyprgraphics
-version=0.6.0
+version=0.8.0
 revision=1
 archs="x86_64*"
 build_style=cmake
 configure_args="-DBUILD_TESTING=OFF"
 hostmakedepends="pkg-config"
-makedepends="MesaLib-devel cairo-devel file-devel libjxl-devel libheif-devel gdk-pixbuf-devel
- hyprutils-nk-devel libdrm-devel libjpeg-turbo-devel libwebp-devel
- librsvg-devel pango-devel pixman-devel"
+makedepends="MesaLib-devel cairo-devel file-devel gdk-pixbuf-devel
+ giflib-devel hyprutils-nk-devel libdrm-devel libheif-devel
+ libjpeg-turbo-devel libjxl-devel libpng-devel librsvg-devel libwebp-devel
+ pango-devel pixman-devel"
 short_desc="Library for rendering graphics"
 maintainer="Dicov <SrDicov@gmail.com>"
 license="BSD-3-Clause"
 homepage="https://github.com/hyprwm/hyprgraphics"
 distfiles="https://github.com/hyprwm/hyprgraphics/archive/refs/tags/v${version}.tar.gz"
-checksum=27e9e19ff59ba75a2963d72c3dcb5c0840b266b90d7fca6d5df7cac105419b08
+checksum=5e460b1d9750b5345d4a8510bcbe91c89d30489c7f8ca29787a980d88874cd91
 
 post_install() {
 	vlicense LICENSE

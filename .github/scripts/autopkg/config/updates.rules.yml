@@ -9,6 +9,7 @@ exclude:
   - "hyprgraphics"
   - "hyprgrass"
   - "hyprland-preview-share-picker"
+  - "hyprtoolkit"
   - "ibus-mozc-ut"
   - "imgborders"
   - "jwmkit-neko"

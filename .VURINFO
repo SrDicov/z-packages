@@ -500,7 +500,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:0a042102e8f11dc648ba9d251757e3bd06c143dbef085423296b768d7ab1d136"
+      "sha256:17f2a54efb248fd8435a7c8d8fdb37a0d841972926e61b3b479e50f035cd8501"
     ],
     "depends": [
       "alsa-lib",
@@ -528,7 +528,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.2.1"
+    "version": "0.3.1"
   },
   {
     "archs": [
@@ -747,7 +747,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:1f786394caf8c2f694e781f71ff34b17bc7e9f9de78e510362cb536a006c8307"
+      "sha256:a136a88c211427a31195cfe50b817998bd5a919959ae650f2f55a1c88d2da856"
     ],
     "depends": [
       "libayatana-appindicator",
@@ -760,7 +760,8 @@
     "format_version": 1,
     "hostmakedepends": [
       "binutils",
-      "tar"
+      "tar",
+      "xz"
     ],
     "maintainer": "JavierC <SrDicov@gmail.com>",
     "makedepends": [],
@@ -774,7 +775,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.123.0"
+    "version": "0.134.0"
   },
   {
     "archs": [
@@ -1252,7 +1253,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:86b77ded6cdd248c7f6d908339e996c70144105af12a3ad78747d4765cb1c40c"
+      "sha256:cf7f7097091cb6cbe8c8493e9a69ba1e94d87544f43ce465c9a03c4cacca2a2f"
     ],
     "depends": [
       "gpu-screen-recorder-nk",
@@ -1302,7 +1303,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.0.1"
+    "version": "2.0.3"
   },
   {
     "archs": [
@@ -1566,7 +1567,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 5,
+    "revision": 6,
     "subpackages": [],
     "version": "0.1.0"
   },
@@ -1664,7 +1665,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 2,
+    "revision": 3,
     "subpackages": [],
     "version": "1.1.1"
   },
@@ -1675,7 +1676,7 @@
     "build_style": "cmake",
     "checkdepends": [],
     "checksum": [
-      "sha256:27e9e19ff59ba75a2963d72c3dcb5c0840b266b90d7fca6d5df7cac105419b08"
+      "sha256:5e460b1d9750b5345d4a8510bcbe91c89d30489c7f8ca29787a980d88874cd91"
     ],
     "depends": [
       "${sourcepkg}>=${version}_${revision}",
@@ -1693,14 +1694,16 @@
       "MesaLib-devel",
       "cairo-devel",
       "file-devel",
-      "libjxl-devel",
-      "libheif-devel",
       "gdk-pixbuf-devel",
+      "giflib-devel",
       "hyprutils-nk-devel",
       "libdrm-devel",
+      "libheif-devel",
       "libjpeg-turbo-devel",
-      "libwebp-devel",
+      "libjxl-devel",
+      "libpng-devel",
       "librsvg-devel",
+      "libwebp-devel",
       "pango-devel",
       "pixman-devel"
     ],
@@ -1714,7 +1717,7 @@
         "pkgname": "hyprgraphics-devel"
       }
     ],
-    "version": "0.6.0"
+    "version": "0.8.0"
   },
   {
     "archs": [
@@ -1772,7 +1775,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 5,
+    "revision": 6,
     "subpackages": [],
     "version": "0.8.2"
   },
@@ -1893,7 +1896,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 2,
+    "revision": 3,
     "subpackages": [
       {
         "pkgname": "hyprland-devel"
@@ -2049,7 +2052,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 3,
+    "revision": 4,
     "subpackages": [],
     "version": "0.2.0"
   },
@@ -2095,7 +2098,7 @@
     "build_style": "cmake",
     "checkdepends": [],
     "checksum": [
-      "sha256:7dc82a531537fd068f51110fa49c4cab01f3419d9e2cb8c2c2f2e8c49e26bcde"
+      "sha256:9dc546ec22210bd0a3a3b4b0dff9418fd322ab63b9a8f6205e81fef302e1b8f3"
     ],
     "depends": [
       "${sourcepkg}>=${version}_${revision}",
@@ -2160,7 +2163,7 @@
         "pkgname": "hyprtoolkit-devel"
       }
     ],
-    "version": "0.7.0"
+    "version": "0.8.0"
   },
   {
     "archs": [
@@ -2392,7 +2395,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 1,
+    "revision": 2,
     "subpackages": [],
     "version": "2.1.0"
   },
@@ -3398,7 +3401,7 @@
     "build_style": "cmake",
     "checkdepends": [],
     "checksum": [
-      "sha256:9044662794b7dc708edc0cf278c93afe78a6667533ee1487939116cd2f4fdb6d"
+      "sha256:57649c474ad38444a02c254e3f3d3dcd8ed4ab50deaf715ca27988251c81e936"
     ],
     "depends": [
       "polkit",
@@ -3424,7 +3427,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.0.0"
+    "version": "2.2.0"
   },
   {
     "archs": [
@@ -4893,7 +4896,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 4,
+    "revision": 5,
     "subpackages": [],
     "version": "0.1.0"
   },
@@ -4953,7 +4956,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 5,
+    "revision": 6,
     "subpackages": [],
     "version": "0.1.0"
   },
@@ -6245,7 +6248,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 4,
+    "revision": 5,
     "subpackages": [],
     "version": "1.5.0"
   },
