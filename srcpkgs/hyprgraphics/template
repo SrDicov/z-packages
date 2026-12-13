@@ -19,7 +19,8 @@ checksum=5e460b1d9750b5345d4a8510bcbe91c89d30489c7f8ca29787a980d88874cd91
 
 post_patch() {
 	local _dst='result.insert(result.end(), data.begin(), data.end());'
-	vsed -i -e "s/result\.append_range(data);/${_dst}/" src/image/Image.cpp
+	vsed -i -e "s/result\.append_range\(data\);/${_dst}/" \
+		src/image/Image.cpp
 }
 
 post_install() {
