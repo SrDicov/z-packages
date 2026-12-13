@@ -1,7 +1,7 @@
 # Template file for 'ryoku-keysounds-profiles'
 pkgname=ryoku-keysounds-profiles
 version=0.1.0
-revision=1
+revision=2
 hostmakedepends="ffmpeg git python3"
 depends="ffmpeg python3"
 short_desc="Ryoku key sound profiles: real switch recordings"
@@ -10,17 +10,26 @@ license="GPL-3.0-or-later"
 homepage="https://ryoku.dev"
 
 do_fetch() {
+	local _pkg="release/packages/ryoku-keysounds-profiles"
 	git clone --depth 1 --filter=blob:none --sparse \
 		https://github.com/SrDicov/ryoku-void.git "${wrksrc}"
 	cd "${wrksrc}"
-	git sparse-checkout set ryoku/keysounds \
-		release/packages/ryoku-keysounds-profiles
+	git sparse-checkout set ryoku/keysounds "${_pkg}"
+	git clone --depth 1 --filter=blob:none --sparse \
+		https://github.com/Ryoku-dev/ryoku.git "${wrksrc}/_mv_src"
+	git -C "${wrksrc}/_mv_src" sparse-checkout set \
+		"${_pkg}/mechvibes.bundle"
+	git clone -q "${wrksrc}/_mv_src/${_pkg}/mechvibes.bundle" \
+		"${wrksrc}/mechvibes"
+	rm -rf "${wrksrc}/_mv_src"
 }
 
 do_build() {
-	RYOKU_SRC="${wrksrc}" RYOKU_PKGVER="${version}" \
+	MECHVIBES="${wrksrc}/mechvibes" \
+		RYOKU_SRC="${wrksrc}" RYOKU_PKGVER="${version}" \
 		RYOKU_BUILD_DIR="${wrksrc}/.xbps-build" \
-		"${wrksrc}/release/packages/ryoku-keysounds-profiles/payload.sh" build
+		"${wrksrc}/release/packages/ryoku-keysounds-profiles/payload.sh" \
+		build
 }
 
 do_install() {
