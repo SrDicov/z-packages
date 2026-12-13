@@ -17,8 +17,7 @@ do_fetch() {
 	git sparse-checkout set ryoku/keysounds "${_pkg}"
 	git clone --depth 1 --filter=blob:none --sparse \
 		https://github.com/Ryoku-dev/ryoku.git "${wrksrc}/_mv_src"
-	git -C "${wrksrc}/_mv_src" sparse-checkout set \
-		"${_pkg}/mechvibes.bundle"
+	git -C "${wrksrc}/_mv_src" sparse-checkout set "${_pkg}"
 	git clone -q "${wrksrc}/_mv_src/${_pkg}/mechvibes.bundle" \
 		"${wrksrc}/mechvibes"
 	rm -rf "${wrksrc}/_mv_src"
