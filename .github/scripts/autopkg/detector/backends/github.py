@@ -79,6 +79,7 @@ class GitHubBackend(BaseDetectorBackend):
                 if r"\K" in pat:
                     parts = pat.split(r"\K", 1)
                     pat = f"(?:{parts[0]})({parts[1]})"
+                best: Optional[Tuple[tuple, str, Optional[dict]]] = None
                 for asset in rel.get("assets", []):
                     name = asset.get("name", "")
                     m = re.search(pat, name)
@@ -92,11 +93,23 @@ class GitHubBackend(BaseDetectorBackend):
                         ver = m.group(1)
                     if ver:
                         norm_ver = ver.replace("_", ".").replace("-", ".")
+                        out_vars = named_vars
                         if rule.backend == "waveform-debs-asset":
                             nv = dict(named_vars) if named_vars else {}
                             nv.setdefault("_debver", norm_ver)
-                            return f"2026.{norm_ver}", nv
-                        return norm_ver, named_vars
+                            cand_ver = f"2026.{norm_ver}"
+                            out_vars = nv
+                        else:
+                            cand_ver = norm_ver
+                        vkey = tuple(
+                            (0, int(p)) if p.isdigit() else (1, p)
+                            for p in re.split(r"(\d+)", cand_ver)
+                            if p
+                        )
+                        if best is None or vkey > best[0]:
+                            best = (vkey, cand_ver, out_vars)
+                if best is not None:
+                    return best[1], best[2]
 
             if rule and rule.options.get("version_regex"):
                 v_pat = rule.options.get("version_regex")

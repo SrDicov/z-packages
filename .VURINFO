@@ -48,7 +48,10 @@
     "checksum": [
       "sha256:b1886c0e3a54f90ea076a8410d18b989dd9ae84338a9c7e8ef8b88d57774434d"
     ],
-    "depends": [],
+    "depends": [
+      "polkit",
+      "bash"
+    ],
     "distfiles": [
       "https://github.com/Neko-Void-Linux/Neko-Kernel-Manager/archive/refs/tags/${version}.tar.gz"
     ],
@@ -61,14 +64,13 @@
     "maintainer": "ANOMALI0x00 <SrDicov@gmail.com>",
     "makedepends": [
       "qt6-base-devel",
-      "qt6-declarative-devel",
-      "fmt-devel"
+      "qt6-declarative-devel"
     ],
     "pkgname": "Neko-Kernel-Manager",
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 1,
+    "revision": 2,
     "subpackages": [],
     "version": "1.5.3"
   },
@@ -500,7 +502,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:17f2a54efb248fd8435a7c8d8fdb37a0d841972926e61b3b479e50f035cd8501"
+      "sha256:b33116fa09c2026bbb09bd510e721e8e78bef94760048559c95ecffb146b2a0b"
     ],
     "depends": [
       "alsa-lib",
@@ -528,7 +530,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.3.1"
+    "version": "0.3.4"
   },
   {
     "archs": [
@@ -2593,7 +2595,7 @@
     "restricted": false,
     "revision": 5,
     "subpackages": [],
-    "version": "2026.3"
+    "version": "2026.4"
   },
   {
     "archs": [
@@ -2766,7 +2768,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:64ab7bae36d4ed0a1c23b96fe4334b42abe7bbc05733898aa5822f95eb5e5ed6"
+      "sha256:ad4f4eacec638b978f1b664bfe20557b9f5126ba3cdf24c39b06f67963c2d4b5"
     ],
     "depends": [
       "desktop-file-utils",
@@ -2793,7 +2795,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "161.0.1"
+    "version": "162.0"
   },
   {
     "archs": [
@@ -2928,7 +2930,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:15fc2161eeaa165e6347f5025d118d8740a41ac77b72436508639cbb605295b6"
+      "sha256:1a9220376cdb53a67fc471b84306ee6553462d606e1ac3b5ae022fcb1f823f64"
     ],
     "depends": [],
     "distfiles": [
@@ -2946,9 +2948,9 @@
       "linux-neko-zen-bin>=0"
     ],
     "restricted": false,
-    "revision": 8,
+    "revision": 1,
     "subpackages": [],
-    "version": "7.2.6"
+    "version": "7.3.8"
   },
   {
     "archs": [
@@ -2957,7 +2959,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:b62c6a53d3b4a5e3b02b426040af806f9ff7bd8bf971c4ea1cc157c383233ea3"
+      "sha256:da61fe11af4ce680082206cd8b59dcad214a960dd2336956fea04a7145b8a28e"
     ],
     "depends": [
       "gtk+3",
@@ -2981,7 +2983,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.19.0"
+    "version": "1.19.1"
   },
   {
     "archs": [
@@ -3034,7 +3036,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:1f992c595b732d386320aac1e944ab0d9ca837416ecf2c2e1e6bf1f0b7f18a0e"
+      "sha256:c2502b862b5c11dd277c1a26c9d7628059be15579ca2ce96028ec84b0df50332"
     ],
     "depends": [
       "glycin-loaders",
@@ -3080,7 +3082,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 25,
+    "revision": 26,
     "subpackages": [],
     "version": "0.1.0"
   },
@@ -3644,7 +3646,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:c2f0fcc30bae289ecc39ab495ae68120c5882902371cde14f4f08b8bf14210a1"
+      "sha256:994d8c33051bc7abac63196e308ea668210d87cf41d7f4bbc408d5d371e37457"
     ],
     "depends": [],
     "distfiles": [
@@ -3698,7 +3700,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "5.6.0"
+    "version": "5.7.0"
   },
   {
     "archs": [
@@ -3707,7 +3709,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:79344d9629393ab3f4d605068eec94d2bfe8e12402618e1521f46111e27ff6ed"
+      "sha256:bec4e3bc62448ec46f39daf324245e4df9bcc4e4f1ae4b503d13d840bf99747b"
     ],
     "depends": [
       "cage",
@@ -3754,7 +3756,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.7.1"
+    "version": "1.7.2"
   },
   {
     "archs": [
@@ -3885,7 +3887,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d940fdff"
+      "sha256:44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def"
     ],
     "depends": [
       "ripgrep"
@@ -3909,7 +3911,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.4.5"
+    "version": "2.5.1"
   },
   {
     "archs": [
@@ -4327,7 +4329,7 @@
     "build_style": "python3-module",
     "checkdepends": [],
     "checksum": [
-      "sha256:967288b138bb22bcdb87d3bc758a9421953c146adedd8e9efbdc74684e1aa6af",
+      "sha256:49ee1c47d8b60e90220086e29105ef99a5d1e94e401ef87b7ecc2aa50a70703a",
       "sha256:4bf7eab3255332ffd97e1906a79d048fddb0d1bc40b6caefb899de9106e322cc"
     ],
     "depends": [
@@ -4369,7 +4371,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "6.2.0"
+    "version": "6.3.0"
   },
   {
     "archs": [
@@ -4378,7 +4380,7 @@
     "build_style": "python3-module",
     "checkdepends": [],
     "checksum": [
-      "sha256:40340c0a5b139f9d67c6090d15522750cf2c8f9a277d3538ede5f0877b18e541"
+      "sha256:67ce3113a24770472a62f746dfeedd466ff55254438f773cdbbb04809a91f5d6"
     ],
     "depends": [
       "python3",
@@ -4405,7 +4407,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.1.2"
+    "version": "1.1.3"
   },
   {
     "archs": [
@@ -4448,7 +4450,7 @@
     "build_style": "python3-module",
     "checkdepends": [],
     "checksum": [
-      "sha256:e5aff1d4c3947fc9a311a63c47258f3c3d9b25b574d20012feda622de878bd37"
+      "sha256:77cadc446e35858c63b5404d23f82ad7956ecdd4a398a479d023d56f46e1f73f"
     ],
     "depends": [
       "gtk4",
@@ -4482,7 +4484,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "4.19.1"
+    "version": "4.21.0"
   },
   {
     "archs": [
@@ -5039,7 +5041,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:e24298a04b437d58e20471a884cd63b3fcd4d481162bb26eff0b6f4b3a409f6e"
+      "sha256:e275969a3b55f1787791ca34df8b2028604497f3b6f548c3c5daa08ebec322cf"
     ],
     "depends": [
       "gtk4",
@@ -5076,7 +5078,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.0.0pre20261129.108"
+    "version": "1.0.0pre20261210.125"
   },
   {
     "archs": [
@@ -5603,7 +5605,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:524ba69e32efaaaf75cb135e790621c344fa1c9620bf6b48bbb4d508c8027d33"
+      "sha256:c28e0e42e327571c1db92dd32c59a4febf18f8851cc5f4bbda717c5f4af96ecb"
     ],
     "depends": [
       "hicolor-icon-theme",
@@ -5628,7 +5630,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "20261116"
+    "version": "20261212"
   },
   {
     "archs": [
@@ -5637,7 +5639,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:be20e3a4d7848057508d95d8e779d536f0abe5d255b91f19034c31e1c5e220e9"
+      "sha256:e0f346057e1244e9e9ff094a9b514e6d5ec6560de00750adf106724e186068e4"
     ],
     "depends": [
       "dbus",
@@ -5677,7 +5679,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 24,
+    "revision": 25,
     "subpackages": [],
     "version": "0.1.0"
   },
@@ -5688,7 +5690,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:ce784d80cce5117b387c96310d3322327a54d5e6fc4dba1c1874f179d341082c"
+      "sha256:82715af6df49e75053b5b6755b3a67b118138ceba0fe5dbe5b19de842de975fc"
     ],
     "depends": [
       "gtk+3",
@@ -5733,7 +5735,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "4.0.2"
+    "version": "4.0.3"
   },
   {
     "archs": [
@@ -5917,7 +5919,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:7acdaf01a1d7a27c55828156ec3fdbe75b8e0809070fecd10de022c4982a0f16"
+      "sha256:eec9b2fef7f202ea964c29f4ad27a0925f5980e4b9932207a6555cd875661105"
     ],
     "depends": [
       "libXtst",
@@ -5951,7 +5953,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.148.0"
+    "version": "1.150.0"
   },
   {
     "archs": [
@@ -5987,7 +5989,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:b528cca5e96a2d9676b021277c1cb632f9e10dbfa27e845866278754e0c8c5b6"
+      "sha256:e22b00ec2c52b53d8d82791472a0e7d36c82ee8ef88f7aa6c112577453aaaeb7"
     ],
     "depends": [],
     "distfiles": [
@@ -6007,7 +6009,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "6.7.9"
+    "version": "6.7.10"
   },
   {
     "archs": [
@@ -6049,7 +6051,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:989d554607b2ac8bcec20c892faf96b3cd55db7c9ccb4bc0c28c45bd59c15e62"
+      "sha256:130d5da8a5b792cf3d4b6db9178a942164eb4f51e52a6f6dfbe71f7d51cafce7"
     ],
     "depends": [
       "alsa-lib",
@@ -6083,7 +6085,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "26.11.8"
+    "version": "26.12.1"
   },
   {
     "archs": [
@@ -6323,7 +6325,7 @@
       "liberation-fonts-ttf"
     ],
     "checksum": [
-      "sha256:20f0a2cb1d05f910f0a3f5b8db15dfe65c8d50cb7d208fd7bb4cbf0fa8029d71"
+      "sha256:d10257cf130d963c86095383bb97ead30290a4ca0df59b15e38e93d9d2dd75e9"
     ],
     "depends": [
       "gnome-keyring"
@@ -6364,7 +6366,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.21.3"
+    "version": "0.22.1"
   },
   {
     "archs": [
@@ -6373,7 +6375,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:22190b923a53ef564d2372eb03855f327c73612b827dfa9f0a2f958611efaefd"
+      "sha256:2996c430c1d3e69cc0e18d562d42beaf10749a6b44c8f9104e145cee1e7f951d"
     ],
     "depends": [
       "desktop-file-utils",
@@ -6402,7 +6404,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.25b"
+    "version": "1.26b"
   },
   {
     "archs": [
