@@ -20,7 +20,7 @@ distfiles="https://github.com/noctalia-dev/noctalia/archive/refs/tags/v${version
 checksum=994d8c33051bc7abac63196e308ea668210d87cf41d7f4bbc408d5d371e37457
 
 post_patch() {
-	vsed -i meson.build -e 's/git_program.found()/false/'
+	vsed -i meson.build -e 's/git_program\.found[(][)]/false/g'
 	vsed -i meson.build -e "s/'VCS_TAG', 'unknown'/'VCS_TAG', 'v${version}'/"
 }
 

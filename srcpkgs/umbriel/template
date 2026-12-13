@@ -22,7 +22,7 @@ checksum=e0f346057e1244e9e9ff094a9b514e6d5ec6560de00750adf106724e186068e4
 post_patch() {
 	vsed -i "s|'VCS_TAG', 'unknown'|'VCS_TAG', '${_commit:0:7}'|" \
 		meson.build
-	vsed -i 's/git_program[.]found[(][)]/false/' \
+	vsed -i 's/git_program[.]found[(][)]/false/g' \
 		meson.build
 }
 
