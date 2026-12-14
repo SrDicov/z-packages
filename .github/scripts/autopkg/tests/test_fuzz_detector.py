@@ -280,6 +280,45 @@ checksum="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
                 res2 = verify_distfile_url(url)
                 self.assertFalse(res2)
 
+    def test_regex_backend_named_groups_spotify_packages(self):
+        """RegexBackend extracts both version and _subver named groups from APT Packages."""
+        from detector.backends.regex import RegexBackend
+
+        tmpl_data = TemplateData(
+            pkgname="spotify-nk",
+            version="1.3.8.620",
+            revision=1,
+            homepage="https://www.spotify.com",
+        )
+        rule = PackageRule(
+            pkgname="spotify-nk",
+            backend="regex2",
+            url="https://repository.spotify.com/dists/testing/non-free/binary-amd64/Packages",
+            pattern=r"spotify-client_(?P<version>[0-9]+(?:\.[0-9]+)+)\.(?P<_subver>[a-z0-9]+)_amd64\.deb",
+        )
+
+        packages_body = (
+            "Package: spotify-client\n"
+            "Version: 1:1.3.4.258.gc60b10b0946a\n"
+            "Filename: pool/non-free/s/spotify-client/spotify-client_1.3.4.258.gc60b10b0946a_amd64.deb\n\n"
+            "Package: spotify-client\n"
+            "Version: 1:1.3.12.2781.g1dd5c2566d12\n"
+            "Filename: pool/non-free/s/spotify-client/spotify-client_1.3.12.2781.g1dd5c2566d12_amd64.deb\n"
+        ).encode("utf-8")
+
+        mock_resp = MagicMock()
+        mock_resp.headers = {}
+        mock_resp.read.return_value = packages_body
+        mock_resp.__enter__.return_value = mock_resp
+
+        backend = RegexBackend()
+        with patch("urllib.request.urlopen", return_value=mock_resp):
+            res = backend.detect_latest(tmpl_data, rule)
+            self.assertIsNotNone(res)
+            self.assertEqual(res.latest_version, "1.3.12.2781")
+            self.assertIn("named_vars", res.extra)
+            self.assertEqual(res.extra["named_vars"]["_subver"], "g1dd5c2566d12")
+
 
 if __name__ == "__main__":
     unittest.main()

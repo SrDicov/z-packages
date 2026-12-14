@@ -182,20 +182,20 @@ packages:
     url: "https://api.github.com/repos/ViceVerse-cz/Serein/releases"
   spotify-nk:
     backend: "regex2"
-    url: "https://repository.spotify.com/pool/non-free/s/spotify-client/"
-    pattern: "spotify-client_([0-9]+(?:\\.[0-9]+)+)\\.[a-z0-9]+_amd64\\.deb"
+    url: "https://repository.spotify.com/dists/testing/non-free/binary-amd64/Packages"
+    pattern: "spotify-client_(?P<version>[0-9]+(?:\\.[0-9]+)+)\\.(?P<_subver>[a-z0-9]+)_amd64\\.deb"
   spotify-app:
     backend: "regex2"
-    url: "https://repository.spotify.com/pool/non-free/s/spotify-client/"
-    pattern: "spotify-client_([0-9]+(?:\\.[0-9]+)+)\\.[a-z0-9]+_amd64\\.deb"
+    url: "https://repository.spotify.com/dists/testing/non-free/binary-amd64/Packages"
+    pattern: "spotify-client_(?P<version>[0-9]+(?:\\.[0-9]+)+)\\.(?P<_subver>[a-z0-9]+)_amd64\\.deb"
   spotify-app-bin:
     backend: "regex2"
-    url: "https://repository.spotify.com/pool/non-free/s/spotify-client/"
-    pattern: "spotify-client_([0-9]+(?:\\.[0-9]+)+)\\.[a-z0-9]+_amd64\\.deb"
+    url: "https://repository.spotify.com/dists/testing/non-free/binary-amd64/Packages"
+    pattern: "spotify-client_(?P<version>[0-9]+(?:\\.[0-9]+)+)\\.(?P<_subver>[a-z0-9]+)_amd64\\.deb"
   spotify-bin:
     backend: "regex2"
-    url: "https://repository.spotify.com/pool/non-free/s/spotify-client/"
-    pattern: "spotify-client_([0-9]+(?:\\.[0-9]+)+)\\.[a-z0-9]+_amd64\\.deb"
+    url: "https://repository.spotify.com/dists/testing/non-free/binary-amd64/Packages"
+    pattern: "spotify-client_(?P<version>[0-9]+(?:\\.[0-9]+)+)\\.(?P<_subver>[a-z0-9]+)_amd64\\.deb"
   steam-bin:
     backend: "codeberg-tag-version"
     url: "https://codeberg.org/api/v1/repos/Neko-Void/STEAM-ALT-VOID/releases"
