@@ -502,7 +502,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:b33116fa09c2026bbb09bd510e721e8e78bef94760048559c95ecffb146b2a0b"
+      "sha256:35400136aa9c819c49aa42c9977f8ef0b400994796fb9427afd535a83943bd6d"
     ],
     "depends": [
       "alsa-lib",
@@ -530,7 +530,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.3.4"
+    "version": "0.3.5"
   },
   {
     "archs": [
