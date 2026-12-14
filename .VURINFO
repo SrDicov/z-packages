@@ -502,7 +502,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:b33116fa09c2026bbb09bd510e721e8e78bef94760048559c95ecffb146b2a0b"
+      "sha256:35400136aa9c819c49aa42c9977f8ef0b400994796fb9427afd535a83943bd6d"
     ],
     "depends": [
       "alsa-lib",
@@ -530,7 +530,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.3.4"
+    "version": "0.3.5"
   },
   {
     "archs": [
@@ -5041,7 +5041,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:e275969a3b55f1787791ca34df8b2028604497f3b6f548c3c5daa08ebec322cf"
+      "sha256:02d168beec407b9c1decb2753ca68506ad741956e1eafb451da9f2fa4482ad11"
     ],
     "depends": [
       "gtk4",
@@ -5078,7 +5078,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.0.0pre20261210.125"
+    "version": "1.0.0pre20261213.129"
   },
   {
     "archs": [
@@ -5639,7 +5639,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:e0f346057e1244e9e9ff094a9b514e6d5ec6560de00750adf106724e186068e4"
+      "sha256:13eaa532dbbae0f6bc4675811f02e6b38d7ccb20229809a90bfdb0800d081c0d"
     ],
     "depends": [
       "dbus",
@@ -5679,7 +5679,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 25,
+    "revision": 26,
     "subpackages": [],
     "version": "0.1.0"
   },
