@@ -4083,50 +4083,55 @@
   },
   {
     "archs": [
-      "x86_64"
+      "x86_64",
+      "aarch64"
     ],
-    "build_style": null,
+    "build_style": "cmake",
     "checkdepends": [],
     "checksum": [
-      "sha256:57d7db6536ede38b86988e41f75b48e6a8653769c7a06c6a317b2a40e3a20a8d",
-      "sha256:20aa066e2f2051eca725f3f700580813a2d357814fd53c76d916ab641afa1fa8"
+      "sha256:37fc004c93656e89bc8df93fe6d49f1cf90f2b6ebbbae1ffabeb92c970aa7a56"
     ],
     "depends": [
-      "desktop-file-utils",
-      "hicolor-icon-theme",
-      "libarchive",
-      "openjdk17",
-      "pciutils",
-      "qrencode",
-      "qt6-base",
+      "virtual?java-runtime",
       "qt6-imageformats",
-      "qt6-networkauth",
-      "qt6-svg",
-      "zlib"
+      "qt6-plugin-tls-openssl",
+      "qt6-svg"
     ],
     "distfiles": [
-      "https://github.com/ElyPrismLauncher/Launcher/releases/download/${version}/PineconeMC-ArchLinux-${version}.pkg.tar.zst>pineconemc-${version}.zst",
-      "https://archive.archlinux.org/packages/c/cmark/cmark-0.31.2-1-x86_64.pkg.tar.zst"
+      "https://github.com/ElyPrismLauncher/Launcher/releases/download/${version}/PineconeMC-${version}.tar.gz"
     ],
     "format_version": 1,
     "hostmakedepends": [
-      "binutils",
-      "tar",
-      "zstd"
+      "extra-cmake-modules",
+      "openjdk17",
+      "pkg-config",
+      "qt6-base",
+      "scdoc"
     ],
     "maintainer": "Dicov <SrDicov@gmail.com>",
-    "makedepends": [],
+    "makedepends": [
+      "cmark-devel",
+      "libarchive-devel",
+      "libgamemode-devel",
+      "qrencode-devel",
+      "qt6-base-devel",
+      "qt6-networkauth-devel",
+      "tomlplusplus-devel",
+      "zlib-devel"
+    ],
     "pkgname": "pineconemc",
     "provides": [
+      "PineconeMC-${version}_${revision}",
       "elyprismlauncher-${version}_${revision}",
       "pineconemc-bin-${version}_${revision}"
     ],
     "replaces": [
+      "PineconeMC>=0",
       "elyprismlauncher>=0",
       "pineconemc-bin>=0"
     ],
     "restricted": false,
-    "revision": 3,
+    "revision": 4,
     "subpackages": [],
     "version": "11.1.2"
   },
