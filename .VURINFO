@@ -749,7 +749,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:a136a88c211427a31195cfe50b817998bd5a919959ae650f2f55a1c88d2da856"
+      "sha256:0d7c0f5e730578d50acfd02f37173ecbd10421b2d49b355e776da16d6c68e4a5"
     ],
     "depends": [
       "libayatana-appindicator",
@@ -777,7 +777,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.134.0"
+    "version": "0.135.0"
   },
   {
     "archs": [
