@@ -1,6 +1,6 @@
 # Template file for 'codex'
 pkgname=codex
-version=26.1212.21740
+version=26.1212.41233
 revision=1
 archs="x86_64"
 build_style=fetch
@@ -14,7 +14,7 @@ maintainer="CrowRei <Ortal.christopher@outlook.com>"
 license="custom:Proprietary"
 homepage="https://developers.openai.com/codex/app"
 distfiles="https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_${version}_amd64.deb"
-checksum=78fa7901beb7679679f8554b90c23571d3a149928a76bdd47cf3969330c71997
+checksum=07259443006fcb1d7be12c9de691286c5e93042f4b4bd82ede6ad3b32eac8ffe
 provides="codex-bin-${version}_${revision} chatgpt-${version}_${revision}"
 replaces="codex-bin>=0 chatgpt>=0"
 nostrip=yes
