@@ -1,6 +1,6 @@
 # Template file for 'goverlay'
 pkgname=goverlay
-version=2.0
+version=2.1
 revision=1
 archs="x86_64"
 hostmakedepends="tar xz"
@@ -12,7 +12,7 @@ maintainer="Orphaned <orphan@voidlinux.org>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/benjamimgois/Goverlay"
 distfiles="https://github.com/benjamimgois/goverlay/releases/download/${version}/goverlay-${version}-x86_64.deb"
-checksum=ffa59049496d143721ffbcf871725f5fe347f1e8c5af64a8c1df95ea8689c928
+checksum=39612489205a6fb2a3bc1cabbbf6c2a17410b1006cc90a5ec36bfc1b6e1b0177
 replaces="goverlay-bin>=0"
 provides="goverlay-bin-${version}_${revision}"
 noshlibprovides=yes
