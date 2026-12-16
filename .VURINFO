@@ -1118,7 +1118,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:39612489205a6fb2a3bc1cabbbf6c2a17410b1006cc90a5ec36bfc1b6e1b0177"
+      "sha256:1f6091ab5dd2e12db02965b615d6361a1b61b6dc24b8c185695eb0a9a821a184"
     ],
     "depends": [
       "MangoHud",
@@ -1149,7 +1149,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.1"
+    "version": "2.1.1"
   },
   {
     "archs": [
