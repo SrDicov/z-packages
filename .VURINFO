@@ -2408,7 +2408,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:07850b09be6aea225e8267b73bcb50d2be70b55f2751b93b89263bd7f5f8d08d"
+      "sha256:4eeeff6166314361d409ef6ec849854201b288a7e33a94c7b7c1b102d5060014"
     ],
     "depends": [
       "hicolor-icon-theme",
@@ -2430,9 +2430,9 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 5,
+    "revision": 1,
     "subpackages": [],
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   {
     "archs": [
@@ -2768,7 +2768,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:ad4f4eacec638b978f1b664bfe20557b9f5126ba3cdf24c39b06f67963c2d4b5"
+      "sha256:029657261048900c53d2fa7e90fcf093f746a1966e103e686949afd493dc60e7"
     ],
     "depends": [
       "desktop-file-utils",
@@ -2795,7 +2795,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "162.0"
+    "version": "162.0.1"
   },
   {
     "archs": [
