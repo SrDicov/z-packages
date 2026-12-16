@@ -1,8 +1,8 @@
 # Template file for 'luciole'
 pkgname=luciole
 version=0.1.0
-revision=28
-_commit=7df27ad3f526b9b56822f4d2bb75c6edf615564e
+revision=29
+_commit=284f6d1dfcbaad1f9a6a44ac4f2f0e4b1c6d99ea
 archs="x86_64*"
 build_style=meson
 configure_args="-Dtests=disabled -Dnative_optimizations=false -Dbenchmarks=false -Dwerror=false -Dbuild_revision=${_commit:0:7}"
@@ -18,7 +18,7 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/luciole"
 distfiles="https://github.com/noctalia-dev/luciole/archive/${_commit}.tar.gz>${pkgname}-${_commit}.tar.gz"
-checksum=7faec294396bd53cb6c765cc54edf141da63b86c62bd60bf5d49429e16eca7a1
+checksum=27e970345eb415d09b0e8942bb84793e172e077d9b2b5551873c8f6023b1f276
 
 post_install() {
 	vlicense LICENSE
