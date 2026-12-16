@@ -457,7 +457,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:b7548bab2bc0d191f11d6e5d6623e2005d35d21db791c4c851ae00815331941e"
+      "sha256:14b8d88b48a7e2b393459b7aae8d8d39d665e0a6480c31b3d3cfac03a03455a8"
     ],
     "depends": [
       "alsa-lib",
@@ -493,7 +493,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.101.63"
+    "version": "1.101.66"
   },
   {
     "archs": [
@@ -749,7 +749,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:9b54dfbeccef222e0461396fa828ea0878cbc956c0eef003657c48cca1a05da2"
+      "sha256:2f012202980943b722b4856ec55aca8ed311613a0436fa5d47a0240235b21a06"
     ],
     "depends": [
       "libayatana-appindicator",
@@ -777,7 +777,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.136.1"
+    "version": "0.137.0"
   },
   {
     "archs": [
