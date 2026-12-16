@@ -138,7 +138,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:a899b95a454edb10382a2914cbe57767b2d97aa4232e7c8ad9d9dfcb995e3dcc"
+      "sha256:d9ba40ffc6733c6ce19ce52e3dcb92c354505a8c20f1da7538b10d6591ca2839"
     ],
     "depends": [
       "gtk+3",
@@ -181,7 +181,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.40.1"
+    "version": "2.41.1"
   },
   {
     "archs": [
@@ -575,7 +575,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:78fa7901beb7679679f8554b90c23571d3a149928a76bdd47cf3969330c71997"
+      "sha256:07259443006fcb1d7be12c9de691286c5e93042f4b4bd82ede6ad3b32eac8ffe"
     ],
     "depends": [
       "gtk+3",
@@ -637,7 +637,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "26.1212.21740"
+    "version": "26.1212.41233"
   },
   {
     "archs": [
@@ -749,7 +749,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:0d7c0f5e730578d50acfd02f37173ecbd10421b2d49b355e776da16d6c68e4a5"
+      "sha256:9b54dfbeccef222e0461396fa828ea0878cbc956c0eef003657c48cca1a05da2"
     ],
     "depends": [
       "libayatana-appindicator",
@@ -777,7 +777,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.135.0"
+    "version": "0.136.1"
   },
   {
     "archs": [
