@@ -4455,7 +4455,7 @@
     "build_style": "python3-module",
     "checkdepends": [],
     "checksum": [
-      "sha256:77cadc446e35858c63b5404d23f82ad7956ecdd4a398a479d023d56f46e1f73f"
+      "sha256:4c6dac41b588b7fdac43178c30b087e573beac2e9e3dd063de53e774c004d78c"
     ],
     "depends": [
       "gtk4",
@@ -4489,7 +4489,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "4.21.0"
+    "version": "4.22.0"
   },
   {
     "archs": [
