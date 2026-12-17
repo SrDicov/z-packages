@@ -5924,7 +5924,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:eec9b2fef7f202ea964c29f4ad27a0925f5980e4b9932207a6555cd875661105"
+      "sha256:ce460d23c1e556c9f14030c19fbd056ca0224f1028c05b8833fcd9933472eac2"
     ],
     "depends": [
       "libXtst",
@@ -5958,7 +5958,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.150.0"
+    "version": "1.151.0"
   },
   {
     "archs": [
@@ -6056,7 +6056,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:130d5da8a5b792cf3d4b6db9178a942164eb4f51e52a6f6dfbe71f7d51cafce7"
+      "sha256:765443023fd5e0f966aa700ce041a320747941d897c3eee2235d4784cfa14b4d"
     ],
     "depends": [
       "alsa-lib",
@@ -6090,7 +6090,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "26.12.1"
+    "version": "26.12.2"
   },
   {
     "archs": [
