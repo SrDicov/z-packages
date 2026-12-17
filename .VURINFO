@@ -6498,8 +6498,8 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 10,
+    "revision": 1,
     "subpackages": [],
-    "version": "0.17.0"
+    "version": "0.17.1"
   }
 ]
