@@ -4089,7 +4089,7 @@
     "build_style": "cmake",
     "checkdepends": [],
     "checksum": [
-      "sha256:37fc004c93656e89bc8df93fe6d49f1cf90f2b6ebbbae1ffabeb92c970aa7a56"
+      "sha256:736ffa31fe8c5e4f5c2ee8fd9130fa20d7dc02f828593b0c5f449f41d9d8f4c1"
     ],
     "depends": [
       "virtual?java-runtime",
@@ -4131,9 +4131,9 @@
       "pineconemc-bin>=0"
     ],
     "restricted": false,
-    "revision": 4,
+    "revision": 1,
     "subpackages": [],
-    "version": "11.1.2"
+    "version": "12.0.0"
   },
   {
     "archs": [
