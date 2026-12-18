@@ -1,6 +1,6 @@
 # Template file for 'brave'
 pkgname=brave
-version=1.101.66
+version=1.101.67
 revision=1
 archs="x86_64"
 hostmakedepends="tar xz"
@@ -9,7 +9,7 @@ maintainer="Soanvig <soanvig@gmail.com>"
 license="MPL-2.0"
 homepage="https://brave.com"
 distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb"
-checksum=3b0c6aceb730f6dc9345a5b26d13fb68759dc687ca42dda3af52fe27f7675b04
+checksum=2c065f91a147dd2aedda38e45e29d485a11bbf1f50f41e64407b4f4075496a36
 replaces="brave-bin>=0"
 provides="brave-bin-${version}_${revision}"
 noshlibprovides=yes
