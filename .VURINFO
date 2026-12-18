@@ -425,7 +425,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:3b0c6aceb730f6dc9345a5b26d13fb68759dc687ca42dda3af52fe27f7675b04"
+      "sha256:2c065f91a147dd2aedda38e45e29d485a11bbf1f50f41e64407b4f4075496a36"
     ],
     "depends": [],
     "distfiles": [
@@ -448,7 +448,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.101.66"
+    "version": "1.101.67"
   },
   {
     "archs": [
@@ -457,7 +457,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:14b8d88b48a7e2b393459b7aae8d8d39d665e0a6480c31b3d3cfac03a03455a8"
+      "sha256:5bd7a0253c29dd5961969ecac4d78b67f36f96d787b6f4c11404bda9cc64dab8"
     ],
     "depends": [
       "alsa-lib",
@@ -493,7 +493,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.101.66"
+    "version": "1.101.67"
   },
   {
     "archs": [
