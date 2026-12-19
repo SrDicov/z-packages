@@ -5924,7 +5924,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:ce460d23c1e556c9f14030c19fbd056ca0224f1028c05b8833fcd9933472eac2"
+      "sha256:c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255"
     ],
     "depends": [
       "libXtst",
@@ -5958,7 +5958,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.151.0"
+    "version": "1.151.1"
   },
   {
     "archs": [
