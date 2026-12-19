@@ -2408,7 +2408,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:4eeeff6166314361d409ef6ec849854201b288a7e33a94c7b7c1b102d5060014"
+      "sha256:b9ec311c0fd4327402fed6c20a3939634a6987d96a70345a0d3b7884cc55a97e"
     ],
     "depends": [
       "hicolor-icon-theme",
@@ -2432,7 +2432,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.2.1"
+    "version": "0.2.2"
   },
   {
     "archs": [
@@ -3403,7 +3403,7 @@
     "build_style": "cmake",
     "checkdepends": [],
     "checksum": [
-      "sha256:57649c474ad38444a02c254e3f3d3dcd8ed4ab50deaf715ca27988251c81e936"
+      "sha256:88bab076f3fecd515798edf80b57ca9df4beea82afb67452364ad73c9494ff48"
     ],
     "depends": [
       "polkit",
@@ -3429,7 +3429,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.2.0"
+    "version": "2.2.1"
   },
   {
     "archs": [
