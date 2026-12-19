@@ -1,10 +1,10 @@
 # Template file for 'vscode-nk'
 pkgname=vscode-nk
-version=1.151.0
+version=1.151.1
 revision=1
 archs="x86_64"
-_commit=b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97
-_timestamp=1797317908
+_commit=5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+_timestamp=1797643138
 create_wrksrc=yes
 hostmakedepends="tar"
 depends="libXtst nss alsa-lib gtk+3 libsecret libnotify libXScrnSaver xdg-utils
@@ -14,7 +14,7 @@ maintainer="ANOMALI0x00 <SrDicov@gmail.com>"
 license="custom:MICROSOFT SOFTWARE LICENSE TERMS"
 homepage="https://code.visualstudio.com"
 distfiles="https://vscode.download.prss.microsoft.com/dbazure/download/stable/${_commit}/code-stable-x64-${_timestamp}.tar.gz>${pkgname}-${version}.tar.gz"
-checksum=ce460d23c1e556c9f14030c19fbd056ca0224f1028c05b8833fcd9933472eac2
+checksum=c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255
 replaces="vscode-bin>=0 vscode>=0"
 provides="vscode-${version}_${revision} vscode-bin-${version}_${revision}"
 nostrip=yes
