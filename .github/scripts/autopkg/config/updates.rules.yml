@@ -289,8 +289,8 @@ packages:
     url: "https://github.com/mullvad/mullvadvpn-app"
     pattern: "^([0-9]{4}\\.[0-9]+)$"
   opencode:
-    backend: "git_tags"
-    url: "https://github.com/anomalyco/opencode.git"
+    backend: "github_api"
+    url: "https://github.com/anomalyco/opencode"
     pattern: "^v([0-9]+(?:\\.[0-9]+)+)$"
   phinger-cursor-theme:
     backend: "github_api"
