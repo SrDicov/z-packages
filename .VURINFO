@@ -2704,7 +2704,7 @@
     "build_style": "cmake",
     "checkdepends": [],
     "checksum": [
-      "sha256:dc31c213c19af64434a8ed553f023da77c85a1d4cb0d139c3e1f3cf5f8ba30aa"
+      "sha256:4291fa91f070cf097653839a7c1f81d8f6a9c2548cbc3f9950b636d3b4c409e0"
     ],
     "depends": [],
     "distfiles": [
@@ -2730,7 +2730,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   {
     "archs": [
