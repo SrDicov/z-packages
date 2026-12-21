@@ -1,0 +1,188 @@
+name: "Sync verified updates to SrDicov/neko-pkgs"
+
+# Tras cada merge verificado en z-packages:master (compilado en glibc+musl),
+# sincroniza metadatos seguros hacia SrDicov/neko-pkgs:sync/from-z-packages
+# (DCO -s, cero cambios en .github/, respeta forks como noctalia y
+# kasha-installer) y dispara SrDicov/repo-neko para validarlo en staging.
+#
+# Gobernanza (AI_POLICY.md): NUNCA abre PRs desatendidos hacia
+# Neko-Void-Linux/neko-pkgs en push automático. Solo abre 1 PR consolidado si
+# un humano ejecuta workflow_dispatch con open_upstream_pr=true y
+# confirm=OPEN_PR.
+
+on:
+  push:
+    branches: [master]
+    paths: ['srcpkgs/**']
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Lista opcional de paquetes separados por espacio (vacío = diff completo)"
+        required: false
+        default: ""
+      open_upstream_pr:
+        description: "Abrir 1 PR consolidado hacia Neko-Void-Linux/neko-pkgs (requiere confirm=OPEN_PR)"
+        required: false
+        type: boolean
+        default: false
+      confirm:
+        description: "Escribe OPEN_PR para autorizar la apertura del PR upstream"
+        required: false
+        default: ""
+      pr_title:
+        description: "Título humano para el PR consolidado (opcional)"
+        required: false
+        default: ""
+      pr_body:
+        description: "Descripción humana para el PR consolidado (vacío por defecto; cero texto IA)"
+        required: false
+        default: ""
+
+concurrency:
+  group: sync-neko-pkgs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.PR_TOKEN }}
+      NEKO_FORK: SrDicov/neko-pkgs
+      NEKO_UPSTREAM: Neko-Void-Linux/neko-pkgs
+      SYNC_BRANCH: sync/from-z-packages
+      REPO_NEKO_FORK: SrDicov/repo-neko
+    steps:
+      - name: Checkout z-packages
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare SrDicov/neko-pkgs sync branch from upstream/main
+        run: |
+          set -e
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::PR_TOKEN secret is required to push sync branch to $NEKO_FORK."
+            exit 1
+          fi
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${NEKO_FORK}.git" neko-pkgs
+          git -C neko-pkgs remote add upstream "https://github.com/${NEKO_UPSTREAM}.git"
+          git -C neko-pkgs fetch upstream main
+          git -C neko-pkgs checkout -B "$SYNC_BRANCH" upstream/main
+
+      - name: Sync verified package metadata
+        id: sync
+        env:
+          INPUT_PACKAGES: ${{ github.event.inputs.packages }}
+        run: |
+          set -e
+          Z_BEFORE=""
+          Z_AFTER=""
+          if [ "${{ github.event_name }}" = "push" ]; then
+            Z_BEFORE="${{ github.event.before }}"
+            Z_AFTER="${{ github.sha }}"
+          fi
+          ARGS=("--z-repo" "." "--neko-repo" "neko-pkgs" "--summary-file" "$GITHUB_STEP_SUMMARY")
+          if [ -n "$Z_BEFORE" ] && [ -n "$Z_AFTER" ]; then
+            ARGS+=("--z-before" "$Z_BEFORE" "--z-after" "$Z_AFTER")
+          fi
+          if [ -n "$INPUT_PACKAGES" ]; then
+            read -r -a PKG_LIST <<< "$INPUT_PACKAGES"
+            ARGS+=("${PKG_LIST[@]}")
+          fi
+          python3 .github/scripts/sync-neko-pkgs.py "${ARGS[@]}" > sync-report.json
+          COUNT=$(jq '.synced | length' sync-report.json)
+          PKGS=$(jq -r '.synced[].pkg' sync-report.json | tr '\n' ' ' | xargs || true)
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "pkgs=$PKGS" >> "$GITHUB_OUTPUT"
+
+      - name: Validate modified templates with xlint in Void container
+        if: steps.sync.outputs.count != '0'
+        env:
+          PKGS: ${{ steps.sync.outputs.pkgs }}
+        run: |
+          set -e
+          docker run --rm -e PKGS="$PKGS" -v "$PWD/neko-pkgs:/neko:ro" -w /neko \
+            ghcr.io/void-linux/void-glibc-full:latest \
+            sh -c '
+              set -e
+              mkdir -p /etc/xbps.d && cp /usr/share/xbps.d/*-repository-*.conf /etc/xbps.d/ 2>/dev/null || true
+              sed -i "s|repo-default|repo-ci|g" /etc/xbps.d/*-repository-*.conf 2>/dev/null || true
+              xbps-install -Sy xtools >/dev/null 2>&1 || true
+              for p in $PKGS; do
+                bash -n "$p/template"
+                xlint "$p/template"
+              done
+            '
+
+      - name: Commit (DCO) and push sync branch to SrDicov/neko-pkgs
+        id: commit
+        if: steps.sync.outputs.count != '0'
+        env:
+          PKGS: ${{ steps.sync.outputs.pkgs }}
+        run: |
+          set -e
+          read -r -a PKG_LIST <<< "$PKGS"
+          git -C neko-pkgs config user.name "Dicov"
+          git -C neko-pkgs config user.email "SrDicov@gmail.com"
+          git -C neko-pkgs add -- "${PKG_LIST[@]}"
+          if git -C neko-pkgs diff --cached --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "Sin cambios staged en neko-pkgs."
+            exit 0
+          fi
+          git -C neko-pkgs commit -s -m "updates: sync from z-packages (${PKGS})"
+          git -C neko-pkgs push --force-with-lease origin "HEAD:${SYNC_BRANCH}"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger SrDicov/repo-neko staging build
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          PKGS: ${{ steps.sync.outputs.pkgs }}
+        run: |
+          set -e
+          active=$(gh run list -R "$REPO_NEKO_FORK" --workflow autobuild.yml \
+            --json status --jq '[.[]|select(.status!="completed")]|length')
+          if [ "$active" -gt 0 ]; then
+            echo "skip $REPO_NEKO_FORK: already has $active active run(s)"
+            exit 0
+          fi
+          gh workflow run autobuild.yml -R "$REPO_NEKO_FORK" --ref main \
+            -f repo_url="https://github.com/${NEKO_FORK}.git" \
+            -f branch="$SYNC_BRANCH" \
+            -f packages="$PKGS"
+
+      - name: Open consolidated upstream PR (manual opt-in only)
+        if: >-
+          github.event_name == 'workflow_dispatch' &&
+          inputs.open_upstream_pr == true &&
+          inputs.confirm == 'OPEN_PR'
+        env:
+          PR_TITLE: ${{ inputs.pr_title }}
+          PR_BODY: ${{ inputs.pr_body }}
+        run: |
+          set -e
+          ahead=$(git -C neko-pkgs rev-list --count upstream/main.."$SYNC_BRANCH")
+          if [ "$ahead" -eq 0 ]; then
+            echo "sync branch has no commits ahead of upstream/main; skipping PR creation."
+            exit 0
+          fi
+          existing=$(gh pr list -R "$NEKO_UPSTREAM" --head "SrDicov:${SYNC_BRANCH}" --state open --json url -q '.[0].url' || true)
+          if [ -n "$existing" ]; then
+            echo "Consolidated PR already open: $existing"
+            exit 0
+          fi
+          title="${PR_TITLE:-updates: sync packages from z-packages}"
+          gh pr create \
+            --repo "$NEKO_UPSTREAM" \
+            --base main \
+            --head "SrDicov:${SYNC_BRANCH}" \
+            --title "$title" \
+            --body "$PR_BODY"

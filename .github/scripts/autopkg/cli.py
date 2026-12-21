@@ -516,15 +516,49 @@ def cmd_publish(args: argparse.Namespace) -> int:
     return 0
 
 
+def check_rule_mismatch(pkgname: str, tmpl: TemplateData, rules_reg) -> Optional[str]:
+    """Flag tag-only rules paired with GitHub /releases/download/ distfiles."""
+    if rules_reg is None or rules_reg.is_excluded(pkgname) or tmpl.broken:
+        return None
+    rule = rules_reg.get_rule(pkgname)
+    if not rule:
+        return None
+    tag_backends = {"git_tags", "tags", "tags-pattern", "tags-prerelease", "tags-date-transform"}
+    if rule.backend not in tag_backends:
+        return None
+    dfs = tmpl.raw_distfiles or tmpl.distfiles
+    if any("github.com" in df and "/releases/download/" in df for df in dfs):
+        return (
+            f"Rule mismatch: backend '{rule.backend}' ignores GitHub release assets "
+            f"while distfiles uses /releases/download/ (use 'github_api')"
+        )
+    return None
+
+
 def cmd_doctor(args: argparse.Namespace) -> int:
     import shutil
     import subprocess
     from concurrent.futures import ThreadPoolExecutor, as_completed
 
     from builder.runner import is_arch_supported
+    from detector.rules import RulesLoader, RulesRegistry
 
     adapter = RepoAdapter(args.repo)
     packages = args.packages if getattr(args, "packages", None) else adapter.list_packages()
+
+    rules_reg = RulesRegistry()
+    rule_candidates = []
+    if getattr(args, "rules", None):
+        rule_candidates.append(Path(args.rules))
+    rule_candidates.extend([
+        adapter.root_dir / "config" / "updates.rules.yml",
+        adapter.root_dir / ".github" / "scripts" / "autopkg" / "config" / "updates.rules.yml",
+        Path(__file__).resolve().parent / "config" / "updates.rules.yml",
+    ])
+    for rp in rule_candidates:
+        if rp.is_file():
+            rules_reg = RulesLoader.load_file(rp)
+            break
 
     logger.info("Running autopkg doctor across %d packages in %s...", len(packages), adapter.root_dir)
 
@@ -586,6 +620,11 @@ def cmd_doctor(args: argparse.Namespace) -> int:
                     clean_c = c.strip()
                     if not re.match(r'^[0-9a-fA-F]{64}$', clean_c):
                         issues.append(f"Invalid sha256 checksum format: '{clean_c}'")
+
+            # 5b. Rule-vs-distfiles invariant check (prevents opencode/niri-settings 404 bugs)
+            rule_issue = check_rule_mismatch(pkgname, tmpl, rules_reg)
+            if rule_issue:
+                issues.append(rule_issue)
 
             # 6. Check URLs if requested
             if check_urls and tmpl.distfiles:
@@ -749,6 +788,7 @@ def main() -> int:
     # doctor
     p_doctor = subparsers.add_parser("doctor", help="Run comprehensive linting, syntax, unbound variable, URL and repo checks")
     p_doctor.add_argument("--repo", default=".", help="Repository root path")
+    p_doctor.add_argument("--rules", default=None, help="Path to updates.rules.yml")
     p_doctor.add_argument("--check-urls", action="store_true", help="Verify HTTP 200 on all distfiles")
     p_doctor.add_argument("--check-binrepo", default=None, help="Compare with remote GitHub binary repo (owner/repo)")
     p_doctor.add_argument("--arch", default="x86_64", help="Architecture for binary repo comparison")

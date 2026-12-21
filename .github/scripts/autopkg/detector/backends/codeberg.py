@@ -18,6 +18,13 @@ from detector.rules import PackageRule
 
 
 class CodebergBackend(BaseDetectorBackend):
+    @staticmethod
+    def _repo_slug_from_url(url: str) -> Optional[str]:
+        m = re.search(r'codeberg\.org/(?:api/v1/repos/)?([^/]+/[^/]+)', url)
+        if not m:
+            return None
+        return re.sub(r'(?:/releases|\.git)+$', '', m.group(1))
+
     def detect_latest(
         self,
         template_data: TemplateData,
@@ -26,9 +33,8 @@ class CodebergBackend(BaseDetectorBackend):
     ) -> Optional[DetectionResult]:
         # If rule specifies codeberg releases API or release asset
         if rule and rule.url and "codeberg.org" in rule.url:
-            m = re.search(r'codeberg\.org/(?:api/v1/repos/)?([^/]+/[^/]+)', rule.url)
-            if m:
-                repo_slug = m.group(1).rstrip(".git").rstrip("/releases")
+            repo_slug = self._repo_slug_from_url(rule.url)
+            if repo_slug:
                 api_url = f"https://codeberg.org/api/v1/repos/{repo_slug}/releases"
                 req = urllib.request.Request(api_url)
                 req.add_header("User-Agent", "autopkg-engine/1.0")

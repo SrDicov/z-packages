@@ -380,6 +380,9 @@ packages:
     backend: "git_tags"
     url: "https://github.com/Neko-Void-Linux/vouru.git"
   niri-settings:
-    backend: "git_tags"
-    url: "https://github.com/Neko-Void-Linux/niri-settings.git"
+    backend: "github_api"
+    url: "https://github.com/Neko-Void-Linux/niri-settings"
     pattern: "^([0-9]+(?:\\.[0-9]+)*)$"
+  swaytiles:
+    backend: "git_commits"
+    url: "https://github.com/sertacartun/swaytiles.git"

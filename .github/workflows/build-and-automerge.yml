@@ -8,6 +8,11 @@ on:
       - "srcpkgs/**"
       - "**/template"
   workflow_dispatch:
+    inputs:
+      packages:
+        description: "Space-separated packages to build (required for manual run)"
+        required: true
+        default: ""
 
 concurrency:
   group: pr-${{ github.event.pull_request.number }}
@@ -27,9 +32,21 @@ jobs:
         with:
           fetch-depth: 0
       - id: changed
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PACKAGES: ${{ github.event.inputs.packages }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          BASE_SHA="${{ github.event.pull_request.base.sha }}"
-          PKGS=$(git diff --name-only "$BASE_SHA" HEAD | grep '/template$' | awk -F/ '{print $(NF-1)}' | sort -u | tr '\n' ' ' || true)
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            RAW_PKGS="$INPUT_PACKAGES"
+          else
+            RAW_PKGS=$(git diff --name-only "$BASE_SHA" HEAD | grep '/template$' | awk -F/ '{print $(NF-1)}' | sort -u | tr '\n' ' ' || true)
+          fi
+          if [ -n "$(echo "$RAW_PKGS" | xargs)" ]; then
+            PKGS=$(python3 .github/scripts/autopkg/cli.py plan --repo . --all --limit 0 $RAW_PKGS | tr '\n' ' ' | xargs || echo "$RAW_PKGS")
+          else
+            PKGS=""
+          fi
           echo "packages=$PKGS" >> "$GITHUB_OUTPUT"
           echo "Changed packages: $PKGS"
 
@@ -41,8 +58,10 @@ jobs:
       matrix:
         include:
           - arch: x86_64
+            binrepo: SrDicov/z-repo
             image: ghcr.io/void-linux/void-glibc-full:latest
           - arch: x86_64-musl
+            binrepo: SrDicov/z-repo-musl
             image: ghcr.io/void-linux/void-musl-full:latest
     runs-on: ubuntu-latest
     steps:
@@ -71,7 +90,7 @@ jobs:
             python3 .github/scripts/autopkg/cli.py seed \
               --repo "${{ steps.tree.outputs.path }}" \
               --target-dir "${{ steps.tree.outputs.path }}/hostdir/binpkgs" \
-              --from-github "SrDicov/z-repo" \
+              --from-github "${{ matrix.binrepo }}" \
               --arch "${{ matrix.arch }}" \
               "$pkg" || true
           done
@@ -127,6 +146,7 @@ jobs:
           fi
 
           echo "PR #$PR_NUM tiene etiqueta autopkg-update. Fusionando..."
+          gh pr edit "$PR_NUM" -R "${{ github.repository }}" --remove-label "build-failed" 2>/dev/null || true
           for attempt in 1 2 3 4 5 6; do
             STATE=$(gh pr view "$PR_NUM" -R "${{ github.repository }}" --json state --jq '.state' 2>/dev/null || true)
             if [ "$STATE" != "OPEN" ]; then
@@ -143,3 +163,16 @@ jobs:
           done
           echo "::error::No se pudo fusionar PR #$PR_NUM tras 6 intentos."
           exit 1
+
+  mark-failed:
+    needs: [detect-changes, build-matrix]
+    if: failure() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label failed PR for visibility
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          PR_NUM="${{ github.event.pull_request.number }}"
+          gh label create build-failed --color "d73a4a" --description "Build verification failed" --force -R "${{ github.repository }}" || true
+          gh pr edit "$PR_NUM" -R "${{ github.repository }}" --add-label "build-failed" || true

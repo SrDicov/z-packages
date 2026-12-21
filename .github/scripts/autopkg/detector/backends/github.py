@@ -29,7 +29,7 @@ class GitHubBackend(BaseDetectorBackend):
     @staticmethod
     def _repo_from_url(url: str) -> Optional[str]:
         m = re.search(r'(?:api\.)?github\.com/(?:repos/)?([^/]+/[^/]+)', url)
-        return m.group(1).rstrip(".git") if m else None
+        return m.group(1).removesuffix(".git") if m else None
 
     def detect_latest(
         self,
@@ -182,13 +182,18 @@ class GitHubBackend(BaseDetectorBackend):
                     return False
 
                 if assets and cand_ver:
+                    from core.template import TemplateEditor
+
                     expected_filenames = []
+                    vars_dict = TemplateEditor.resolve_vars_for_version(template_data, cand_ver)
                     dfs = template_data.raw_distfiles if template_data.raw_distfiles else template_data.distfiles
                     for df in dfs:
                         if "/releases/download/" in df:
                             fn = df.split("/")[-1].split(">")[0].strip()
-                            if "${version}" in fn:
-                                expected_filenames.append(fn.replace("${version}", cand_ver))
+                            if "${" in fn or "$" in fn:
+                                expanded = TemplateEditor.expand_bash_vars(fn, vars_dict)
+                                if "${" not in expanded:
+                                    expected_filenames.append(expanded)
                             elif template_data.version and template_data.version in fn:
                                 expected_filenames.append(fn.replace(template_data.version, cand_ver))
                     if expected_filenames and not all(ef in assets for ef in expected_filenames):

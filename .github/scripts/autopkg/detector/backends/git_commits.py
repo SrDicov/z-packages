@@ -17,7 +17,7 @@ from core.template import TemplateData
 from detector.backends.base import BaseDetectorBackend, DetectionResult
 from detector.rules import PackageRule
 
-PIN_VARS = ("_commit", "_githash", "_sha", "_v_commit")
+PIN_VARS = ("_commit", "_gitcommit", "_githash", "_sha", "_v_commit")
 DEFAULT_BRANCHES = ("main", "master")
 
 
