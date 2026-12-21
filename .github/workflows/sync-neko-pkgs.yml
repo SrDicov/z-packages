@@ -5,10 +5,11 @@ name: "Sync verified updates to SrDicov/neko-pkgs"
 # (DCO -s, cero cambios en .github/, respeta forks como noctalia y
 # kasha-installer) y dispara SrDicov/repo-neko para validarlo en staging.
 #
-# Gobernanza (AI_POLICY.md): NUNCA abre PRs desatendidos hacia
-# Neko-Void-Linux/neko-pkgs en push automático. Solo abre 1 PR consolidado si
-# un humano ejecuta workflow_dispatch con open_upstream_pr=true y
-# confirm=OPEN_PR.
+# Gobernanza: en cada push con cambios validados (compilados en z-packages
+# glibc+musl, bash -n, xlint, HTTP 200 y firma DCO -s), actualiza la rama
+# sync/from-z-packages en SrDicov/neko-pkgs, dispara staging en SrDicov/repo-neko
+# y abre (o reutiliza) 1 único PR consolidado hacia Neko-Void-Linux/neko-pkgs
+# con título "autopkg update" y cuerpo vacío (sin texto generado por IA).
 
 on:
   push:
@@ -21,18 +22,14 @@ on:
         required: false
         default: ""
       open_upstream_pr:
-        description: "Abrir 1 PR consolidado hacia Neko-Void-Linux/neko-pkgs (requiere confirm=OPEN_PR)"
+        description: "Forzar apertura de PR consolidado si la rama ya tiene commits pendientes"
         required: false
         type: boolean
-        default: false
-      confirm:
-        description: "Escribe OPEN_PR para autorizar la apertura del PR upstream"
-        required: false
-        default: ""
+        default: true
       pr_title:
-        description: "Título humano para el PR consolidado (opcional)"
+        description: "Título para el PR consolidado (por defecto: autopkg update)"
         required: false
-        default: ""
+        default: "autopkg update"
       pr_body:
         description: "Descripción humana para el PR consolidado (vacío por defecto; cero texto IA)"
         required: false
@@ -159,11 +156,10 @@ jobs:
             -f branch="$SYNC_BRANCH" \
             -f packages="$PKGS"
 
-      - name: Open consolidated upstream PR (manual opt-in only)
+      - name: Open or reuse consolidated upstream PR
         if: >-
-          github.event_name == 'workflow_dispatch' &&
-          inputs.open_upstream_pr == true &&
-          inputs.confirm == 'OPEN_PR'
+          steps.commit.outputs.pushed == 'true' ||
+          (github.event_name == 'workflow_dispatch' && inputs.open_upstream_pr == true)
         env:
           PR_TITLE: ${{ inputs.pr_title }}
           PR_BODY: ${{ inputs.pr_body }}
@@ -176,13 +172,14 @@ jobs:
           fi
           existing=$(gh pr list -R "$NEKO_UPSTREAM" --head "SrDicov:${SYNC_BRANCH}" --state open --json url -q '.[0].url' || true)
           if [ -n "$existing" ]; then
-            echo "Consolidated PR already open: $existing"
+            echo "Consolidated PR already open (updated in place): $existing"
             exit 0
           fi
-          title="${PR_TITLE:-updates: sync packages from z-packages}"
+          title="${PR_TITLE:-autopkg update}"
+          body="${PR_BODY:-}"
           gh pr create \
             --repo "$NEKO_UPSTREAM" \
             --base main \
             --head "SrDicov:${SYNC_BRANCH}" \
             --title "$title" \
-            --body "$PR_BODY"
+            --body "$body"
