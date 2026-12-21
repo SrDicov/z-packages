@@ -3088,6 +3088,108 @@
   },
   {
     "archs": [
+      "all"
+    ],
+    "build_style": "cmake",
+    "checkdepends": [],
+    "checksum": [
+      "sha256:01c51153f66d4059253330f4bde134c5b42223339f059ed45733b50bc4b4f87f"
+    ],
+    "depends": [],
+    "distfiles": [
+      "https://github.com/lxqt/lxqt-clip/releases/download/${version}/lxqt-clip-${version}.tar.xz"
+    ],
+    "format_version": 1,
+    "hostmakedepends": [
+      "pkg-config",
+      "lxqt-build-tools",
+      "qt6-base",
+      "qt6-tools",
+      "qt6-wayland",
+      "perl",
+      "wayland-devel"
+    ],
+    "maintainer": "JMX369 <jesusmxyx@gmail.com>",
+    "makedepends": [
+      "qt6-base-devel",
+      "qt6-base-private-devel",
+      "qt6-wayland-devel",
+      "qt6-tools-devel",
+      "libqtxdg-devel",
+      "kf6-kguiaddons-devel",
+      "liblxqt-devel",
+      "libX11-devel"
+    ],
+    "pkgname": "lxqt-clip",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 2,
+    "subpackages": [],
+    "version": "2.5.0"
+  },
+  {
+    "archs": [
+      "all"
+    ],
+    "build_style": null,
+    "checkdepends": [],
+    "checksum": [],
+    "depends": [
+      "breeze-icons",
+      "dbus",
+      "elogind",
+      "kf6-modemmanager-qt",
+      "labwc",
+      "labwc-tweaks-qt",
+      "libdbusmenu-lxqt",
+      "lximage-qt",
+      "lxqt-about",
+      "lxqt-admin",
+      "lxqt-archiver",
+      "lxqt-clip",
+      "lxqt-config",
+      "lxqt-globalkeys",
+      "lxqt-menu-data",
+      "lxqt-notificationd",
+      "lxqt-openssh-askpass",
+      "lxqt-panel",
+      "lxqt-policykit",
+      "lxqt-powermanagement",
+      "lxqt-qtplugin",
+      "lxqt-runner",
+      "lxqt-session",
+      "lxqt-sudo",
+      "lxqt-themes",
+      "lxqt-wayland-session",
+      "pavucontrol-qt",
+      "pcmanfm-qt",
+      "qps",
+      "qt6-dbus",
+      "qterminal",
+      "qtermwidget",
+      "screengrab",
+      "startup-notification",
+      "upower",
+      "wofi",
+      "xdg-desktop-portal-lxqt",
+      "xdg-utils"
+    ],
+    "distfiles": [],
+    "format_version": 1,
+    "hostmakedepends": [],
+    "maintainer": "JMX369 <jesusmxyx@gmail.com>",
+    "makedepends": [],
+    "pkgname": "lxqt-wayland",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 20,
+    "subpackages": [],
+    "version": "1.0"
+  },
+  {
+    "archs": [
       "x86_64"
     ],
     "build_style": null,
@@ -4669,6 +4771,34 @@
     "archs": [
       "all"
     ],
+    "build_style": "cmake",
+    "checkdepends": [],
+    "checksum": [
+      "sha256:79aa0c5f2b742b38346b83234a4e26d7b4a633f1eba47c89a9ee9309d7ef2a8d"
+    ],
+    "depends": [
+      "qt6-base",
+      "qt6-tools"
+    ],
+    "distfiles": [
+      "https://github.com/qtilities/qtilitools/archive/${version}.tar.gz"
+    ],
+    "format_version": 1,
+    "hostmakedepends": [],
+    "maintainer": "JMX369 <jesusmxyx@gmail.com>",
+    "makedepends": [],
+    "pkgname": "qtilitools",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 1,
+    "subpackages": [],
+    "version": "0.1.2"
+  },
+  {
+    "archs": [
+      "all"
+    ],
     "build_style": "gnu-makefile",
     "checkdepends": [],
     "checksum": [
@@ -5038,6 +5168,85 @@
       }
     ],
     "version": "0.5"
+  },
+  {
+    "archs": [
+      "all"
+    ],
+    "build_style": "cmake",
+    "checkdepends": [],
+    "checksum": [
+      "sha256:46f551f5297dae9507a0c5cab159d073972e680521a03edb0ee959c6c22806e8"
+    ],
+    "depends": [
+      "qt6-wayland"
+    ],
+    "distfiles": [
+      "https://github.com/lxqt/screengrab/releases/download/${version}/screengrab-${version}.tar.xz"
+    ],
+    "format_version": 1,
+    "hostmakedepends": [
+      "pkg-config",
+      "lxqt-build-tools",
+      "qt6-base",
+      "qt6-tools",
+      "qt6-wayland",
+      "perl",
+      "wayland-devel"
+    ],
+    "maintainer": "JMX <jesusmxyx@gmail.com>",
+    "makedepends": [
+      "qt6-base-devel",
+      "qt6-base-private-devel",
+      "qt6-wayland-devel",
+      "qt6-tools-devel",
+      "kf6-kwindowsystem-devel",
+      "layer-shell-qt-devel",
+      "libqtxdg-devel"
+    ],
+    "pkgname": "screengrab",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 2,
+    "subpackages": [],
+    "version": "3.3.0"
+  },
+  {
+    "archs": [
+      "all"
+    ],
+    "build_style": "cmake",
+    "checkdepends": [],
+    "checksum": [
+      "sha256:0e2af01bcbc92bee3514e4452547bd399cbe2bd02f8a4f9101ea02a15d098627"
+    ],
+    "depends": [
+      "hicolor-icon-theme",
+      "polkit",
+      "sddm"
+    ],
+    "distfiles": [
+      "https://github.com/qtilities/sddm-conf/archive/${version}.tar.gz"
+    ],
+    "format_version": 1,
+    "hostmakedepends": [
+      "qtilitools",
+      "qt6-base",
+      "qt6-tools",
+      "perl"
+    ],
+    "maintainer": "JMX369 <jesusmxyx@gmail.com>",
+    "makedepends": [
+      "qt6-base-devel"
+    ],
+    "pkgname": "sddm-conf",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 1,
+    "subpackages": [],
+    "version": "0.4.1"
   },
   {
     "archs": [
@@ -5569,6 +5778,36 @@
     "revision": 2,
     "subpackages": [],
     "version": "4.4.183"
+  },
+  {
+    "archs": [
+      "all"
+    ],
+    "build_style": null,
+    "checkdepends": [],
+    "checksum": [
+      "sha256:931d7bb4f270956f98ebeff8ca72ca85b3189ac30a39a53f9aa7aa638dfbc727"
+    ],
+    "depends": [
+      "python3",
+      "sway"
+    ],
+    "distfiles": [
+      "https://github.com/sertacartun/swaytiles/archive/${_gitcommit}.tar.gz"
+    ],
+    "format_version": 1,
+    "hostmakedepends": [
+      "python3"
+    ],
+    "maintainer": "JMX369 <jesusmxyx@gmail.com>",
+    "makedepends": [],
+    "pkgname": "swaytiles",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 2,
+    "subpackages": [],
+    "version": "0.1.0"
   },
   {
     "archs": [
