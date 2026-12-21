@@ -161,7 +161,12 @@ class DetectionEngine:
             current_version = m_pin.group(1) if m_pin else ""
             if not current_version:
                 return None
-            needs_update = current_version != detection.extra["commit"]
+            target_commit = detection.extra["commit"]
+            is_same_commit = (
+                current_version == target_commit
+                or (len(current_version) >= 7 and target_commit.startswith(current_version))
+            )
+            needs_update = not is_same_commit
         else:
             needs_update = self._is_newer_version(detection.latest_version, tmpl_data.version)
 
@@ -413,7 +418,7 @@ class DetectionEngine:
 
     @staticmethod
     def _find_commit_var(raw: str) -> Optional[str]:
-        for var in ("_commit", "_githash", "_sha", "_v_commit"):
+        for var in ("_commit", "_gitcommit", "_githash", "_sha", "_v_commit"):
             if re.search(rf'(?m)^\s*{re.escape(var)}=', raw):
                 return var
         return None

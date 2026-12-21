@@ -165,6 +165,105 @@ packages:
         self.assertEqual(
             GitHubBackend._repo_from_url("https://github.com/owner/repo"), "owner/repo"
         )
+        self.assertEqual(
+            GitHubBackend._repo_from_url("https://github.com/owner/alert.git"), "owner/alert"
+        )
+        self.assertEqual(
+            GitHubBackend._repo_from_url("https://github.com/owner/foo-git"), "owner/foo-git"
+        )
+
+    def test_codeberg_repo_slug_preserves_trailing_chars(self):
+        from detector.backends.codeberg import CodebergBackend
+
+        self.assertEqual(
+            CodebergBackend._repo_slug_from_url("https://codeberg.org/owner/foo-git.git"),
+            "owner/foo-git",
+        )
+        self.assertEqual(
+            CodebergBackend._repo_slug_from_url("https://codeberg.org/api/v1/repos/owner/notes/releases"),
+            "owner/notes",
+        )
+
+    def test_engine_gitcommit_short_sha_matches_prefix(self):
+        from unittest import mock
+
+        pkg = self.root / "srcpkgs" / "swaytiles"
+        pkg.mkdir(parents=True)
+        (pkg / "template").write_text(
+            "pkgname=swaytiles\nversion=0.1.0\nrevision=2\n_gitcommit=160c2aa\n"
+            'distfiles="https://github.com/sertacartun/swaytiles/archive/${_gitcommit}.tar.gz"\n'
+        )
+        rule_file = self.root / "rules.yml"
+        rule_file.write_text(
+            "packages:\n  swaytiles:\n    backend: git_commits\n    url: https://github.com/sertacartun/swaytiles.git\n"
+        )
+        engine = DetectionEngine(
+            RepoAdapter(self.root), rules_path=rule_file, cache_dir=self.root / ".cache"
+        )
+        same = mock.Mock(returncode=0, stdout="160c2aa436933301bead3089d469ba669391f4c5\trefs/heads/main\n")
+        with mock.patch("detector.backends.git_commits.subprocess.run", return_value=same):
+            cand = engine.check_package("swaytiles")
+        self.assertIsNotNone(cand)
+        self.assertFalse(cand.needs_update)
+
+        newer = mock.Mock(returncode=0, stdout="deadbeef1234567890abcdef1234567890abcdef\trefs/heads/main\n")
+        with mock.patch("detector.backends.git_commits.subprocess.run", return_value=newer):
+            cand = engine.check_package("swaytiles")
+        self.assertIsNotNone(cand)
+        self.assertTrue(cand.needs_update)
+
+    def test_doctor_rule_mismatch_and_niri_settings_rule(self):
+        from cli import check_rule_mismatch
+        from core.template import TemplateEditor
+        from detector.rules import PackageRule, RulesRegistry
+
+        tmpl = TemplateEditor.parse_string(
+            "pkgname=niri-settings\nversion=2026\nrevision=4\n"
+            'distfiles="https://github.com/Neko-Void-Linux/niri-settings/releases/download/${version}/${pkgname}-${version}.tar.gz"\n'
+        )
+        bad = RulesRegistry(packages={"niri-settings": PackageRule("niri-settings", "git_tags")})
+        self.assertIn("github_api", check_rule_mismatch("niri-settings", tmpl, bad))
+
+        good = RulesRegistry(packages={"niri-settings": PackageRule("niri-settings", "github_api")})
+        self.assertIsNone(check_rule_mismatch("niri-settings", tmpl, good))
+
+        rules_file = Path(__file__).resolve().parents[1] / "config" / "updates.rules.yml"
+        registry = RulesLoader.load_file(rules_file)
+        self.assertEqual(registry.get_rule("niri-settings").backend, "github_api")
+        self.assertEqual(registry.get_rule("opencode").backend, "github_api")
+        self.assertEqual(registry.get_rule("swaytiles").backend, "git_commits")
+
+    def test_github_backend_expands_pkgname_in_expected_asset(self):
+        import json
+        from unittest import mock
+        from core.template import TemplateEditor
+        from detector.backends.github import GitHubBackend
+        from detector.rules import PackageRule
+
+        tmpl = TemplateEditor.parse_string(
+            "pkgname=niri-settings\nversion=2025\nrevision=1\n"
+            'distfiles="https://github.com/Neko-Void-Linux/niri-settings/releases/download/${version}/${pkgname}-${version}.tar.gz"\n'
+        )
+        rule = PackageRule(
+            pkgname="niri-settings",
+            backend="github_api",
+            url="https://github.com/Neko-Void-Linux/niri-settings",
+            pattern=r"^([0-9]+(?:\.[0-9]+)*)$",
+        )
+        mock_rel = {
+            "tag_name": "2026",
+            "prerelease": False,
+            "html_url": "https://github.com/Neko-Void-Linux/niri-settings/releases/tag/2026",
+            "assets": [{"name": "niri-settings-2026.tar.gz"}],
+        }
+        mock_resp = mock.MagicMock()
+        mock_resp.headers.get.return_value = None
+        mock_resp.read.return_value = json.dumps(mock_rel).encode("utf-8")
+        mock_resp.__enter__.return_value = mock_resp
+        with mock.patch("urllib.request.urlopen", return_value=mock_resp):
+            res = GitHubBackend().detect_latest(tmpl, rule)
+        self.assertIsNotNone(res)
+        self.assertEqual(res.latest_version, "2026")
 
     def test_json_keys_backend(self):
         import json

@@ -74,19 +74,28 @@ jobs:
               continue
             fi
 
-            git checkout -b "$BRANCH" "$BASE_BRANCH" || git checkout "$BRANCH"
+            git checkout -B "$BRANCH" "$BASE_BRANCH"
 
             # Run non-destructive template updater
-            python3 .github/scripts/autopkg/cli.py update --repo "." "$pkg" || {
-              echo "Update skipped or failed for $pkg, continuing"
+            if ! python3 .github/scripts/autopkg/cli.py update --repo "." "$pkg"; then
+              echo "Update skipped or failed for $pkg, cleaning and continuing"
+              git checkout -- .
+              git clean -fd
               git checkout "$BASE_BRANCH"
               continue
-            }
+            fi
 
             if ! git diff --quiet; then
+              if ! python3 .github/scripts/autopkg/cli.py doctor --repo "." "$pkg"; then
+                echo "Doctor failed for updated $pkg, reverting and continuing"
+                git checkout -- .
+                git clean -fd
+                git checkout "$BASE_BRANCH"
+                continue
+              fi
               git config user.name "github-actions[bot]"
               git config user.email "github-actions[bot]@users.noreply.github.com"
-              git commit -am "$pkg: update to latest upstream release"
+              git commit -s -am "$pkg: update to latest upstream release"
               git push -f origin "$BRANCH"
 
               # Open PR with autopkg-update label (triggers event-driven build without sleep loops)
