@@ -2992,7 +2992,7 @@
     "build_style": "cmake",
     "checkdepends": [],
     "checksum": [
-      "sha256:abb688feac00d50f9e59dabb2476998bc1d3f0290fb971407d49cba26dd44b3b"
+      "sha256:f07c82b2bb58c65c0e4053529f430de44bd1c3f46f5915d82f38797ea5aff784"
     ],
     "depends": [
       "vulkan-loader",
@@ -3027,7 +3027,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2026.2.0.0"
+    "version": "2026.2.1.0"
   },
   {
     "archs": [
