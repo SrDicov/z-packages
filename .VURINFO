@@ -1158,7 +1158,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:f5e022d919066d573da09a522c4cd42ba4f8b577602617d80347fc4769644392"
+      "sha256:7074961abcfaea2bd2b21ddfd495525182b27c2d824eb93207b642a4f5b0fd2b"
     ],
     "depends": [
       "libcap-progs"
@@ -1204,7 +1204,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "6.2.3"
+    "version": "6.2.4"
   },
   {
     "archs": [
