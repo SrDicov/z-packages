@@ -818,7 +818,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:f8bc864a54d52475def62419d6dc7509c0808d32a936878852dc0c44d2f7d939"
+      "sha256:7c514825eac5416ef3e5572daf999ba143b78e4c4666f72191895b8a950f767e"
     ],
     "depends": [
       "python3-gobject",
@@ -857,7 +857,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.6.6"
+    "version": "2.7.0"
   },
   {
     "archs": [
@@ -3989,7 +3989,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:66c939505a2f03124afbe472501be419ab12c41458563ae09932c8bc6aa5072e"
+      "sha256:528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217"
     ],
     "depends": [
       "ripgrep"
@@ -4013,7 +4013,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.6.6"
+    "version": "2.6.7"
   },
   {
     "archs": [
