@@ -3036,7 +3036,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:1c5fbc08e78da71cce36bffb807db71f3544c0a741e91f2d506b1b35fadea411"
+      "sha256:8cef6ccca0f92ea9a881e6754b00c49adba6ac1667438d21f21868bac9d0f411"
     ],
     "depends": [
       "glycin-loaders",
@@ -3082,7 +3082,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 36,
+    "revision": 37,
     "subpackages": [],
     "version": "0.1.0"
   },
