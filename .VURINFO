@@ -5255,7 +5255,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:0c61adbe9829e752bf7e14545db3df23d204ca2eee547c6fb5f8dc6b2ba58cab"
+      "sha256:c3f8196801cb795c4a61ca8d72aeb7fae5ce9aefe10ed10d5abaebca8b780025"
     ],
     "depends": [
       "gtk4",
@@ -5292,7 +5292,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.0.0pre20261223.141"
+    "version": "1.0.0pre20261223.142"
   },
   {
     "archs": [
