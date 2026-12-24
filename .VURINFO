@@ -502,7 +502,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:c3fe72d09567e6de534e60d7fcf3e379ab09e8f73c3b7f4046cb0feb0dbf2398"
+      "sha256:2cdf579903cc1e4918443e32535c2d71d846168e97ae2116ee6d578de4df5395"
     ],
     "depends": [
       "alsa-lib",
@@ -530,7 +530,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.3.6"
+    "version": "0.4.1"
   },
   {
     "archs": [
@@ -6619,7 +6619,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:5191e6107b8bd476addcc1e0997a35f4eb9092a106761578c32f75b9f58a25a9"
+      "sha256:40c8bf8ca5027dec36fdaaacf455b773d1957685e8b5c620f2f5c3e15c596da4"
     ],
     "depends": [
       "desktop-file-utils",
@@ -6648,7 +6648,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.27.1b"
+    "version": "1.28b"
   },
   {
     "archs": [
