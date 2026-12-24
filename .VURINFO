@@ -3229,7 +3229,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:51f33dfd36dbc46a51ce22db2104145dcd6f407b7cd2165c3e9851d7b3b113af"
+      "sha256:bbb80b9f981d836119bbbedc5d4302f13b6388b4f417e1c9bfc9736786599256"
     ],
     "depends": [
       "dbus",
@@ -3270,7 +3270,7 @@
       "mangowc>=0"
     ],
     "restricted": false,
-    "revision": 3,
+    "revision": 4,
     "subpackages": [],
     "version": "0.19.2"
   },
