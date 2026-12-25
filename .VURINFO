@@ -6384,7 +6384,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:25890b93576c753385e549548f60dd27d270768d047d1cd2c0fa550619d0e64b"
+      "sha256:95c9c2278abcecd5dd0370a85465927a752e4c601a562e5cb1c7a9bdbbd88a37"
     ],
     "depends": [],
     "distfiles": [
@@ -6404,7 +6404,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.25.8"
+    "version": "2.26.9"
   },
   {
     "archs": [
