@@ -1,6 +1,6 @@
 # Template file for 'cpak'
 pkgname=cpak
-version=2.14.23
+version=2.14.25
 revision=1
 build_style=gnu-makefile
 build_helper="go"
@@ -14,7 +14,7 @@ maintainer="Javierc <javiercyt@atomicmail.io>"
 license="LGPL-2.1-only"
 homepage="https://github.com/Containerpak/cpak"
 distfiles="https://github.com/Containerpak/cpak/archive/refs/tags/v${version}.tar.gz"
-checksum=6cece3065ce465a347e1187dc811012378b965300a70cd36932fbba75ca4129c
+checksum=009d9820a9ced172735dc2d8c4a2b2b2ce5f50c7afb936fba6cef28cc8b69806
 make_check=no # upstream tests need a container runtime and network access
 replaces="cpak-bin>=0"
 
