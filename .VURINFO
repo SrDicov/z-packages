@@ -5849,7 +5849,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:c28e0e42e327571c1db92dd32c59a4febf18f8851cc5f4bbda717c5f4af96ecb"
+      "sha256:304cb62180573299ad2d893f0893c6214d0e16287f1339e2377608a57dbe24a5"
     ],
     "depends": [
       "hicolor-icon-theme",
@@ -5874,7 +5874,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "20261212"
+    "version": "20261227"
   },
   {
     "archs": [
