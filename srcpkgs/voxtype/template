@@ -1,6 +1,6 @@
 # Template file for 'voxtype'
 pkgname=voxtype
-version=1.4.1
+version=1.4.3
 revision=1
 build_style=cargo
 configure_args="--features osd-gtk4"
@@ -13,7 +13,7 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="MIT"
 homepage="https://github.com/peteonrails/voxtype"
 distfiles="https://github.com/peteonrails/voxtype/archive/refs/tags/v${version}.tar.gz"
-checksum=f14c2ac68dec1d191ddc0fc079935ff156d8479bee384c46c3037174536b3a7f
+checksum=afea4f9c50fe1488fb275112b8dec9ffdb00d7473842fc84d00a19765563e273
 replaces="voxtype-bin>=0"
 
 do_install() {
