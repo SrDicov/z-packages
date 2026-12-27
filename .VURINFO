@@ -6121,7 +6121,7 @@
     "build_style": "cargo",
     "checkdepends": [],
     "checksum": [
-      "sha256:afea4f9c50fe1488fb275112b8dec9ffdb00d7473842fc84d00a19765563e273"
+      "sha256:e7c9e22ee22123bcf34eb6d3831ac35c2900a9c33cc70aa0e2b94ede39dfa9ac"
     ],
     "depends": [
       "pipewire",
@@ -6154,7 +6154,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.4.3"
+    "version": "1.4.4"
   },
   {
     "archs": [
