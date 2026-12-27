@@ -4022,7 +4022,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:aea86c5739040cec064a9e39b60ed3ac2eaa9e8955d2f5a72a2dc021cb91f594"
+      "sha256:9b54233d2d9bea7f670a5a80db4b4c27c8368e9f07950832caf476ea811586d6"
     ],
     "depends": [],
     "distfiles": [
@@ -4042,7 +4042,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.5.4"
+    "version": "2.5.5"
   },
   {
     "archs": [
@@ -5255,7 +5255,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:e33337383a4dc02ede3eaaf5d003c513c4c6686afd4af7ab2c640754d77de328"
+      "sha256:f43ac3b8095b6fa1c249d2a3c3e1e5c9afbb58a0a9ca95817e9644339720d227"
     ],
     "depends": [
       "gtk4",
@@ -5292,7 +5292,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.0.0pre20261226.145"
+    "version": "1.0.0pre20261227.147"
   },
   {
     "archs": [
