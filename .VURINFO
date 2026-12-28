@@ -81,7 +81,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:67fe1614417c93c219cf25dae033ac00b454e77b246592e86e112992bb85c6f1"
+      "sha256:2cb7d995cc89daa82205c844fe180c676ed3f5f8ddeaaeab6ff84ddcb7a4a596"
     ],
     "depends": [],
     "distfiles": [
@@ -102,7 +102,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 3,
+    "revision": 4,
     "subpackages": [],
     "version": "9.0.27"
   },
