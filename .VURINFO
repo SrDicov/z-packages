@@ -6233,7 +6233,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:e22b00ec2c52b53d8d82791472a0e7d36c82ee8ef88f7aa6c112577453aaaeb7"
+      "sha256:6334cd7b033ff0d6353a2c75c5f112c87947d4f8d409d3a64233d31342b58fe6"
     ],
     "depends": [],
     "distfiles": [
@@ -6253,7 +6253,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "6.7.10"
+    "version": "6.7.11"
   },
   {
     "archs": [
