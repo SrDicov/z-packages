@@ -818,7 +818,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:90a52c1c8bd39937842e992e82bb0f8cec2501d65ea97d9fff0189c0865610a2"
+      "sha256:292691408b8a1aed385e81d50f0811e16d338589ca5561e42a2a6e2c15374e4d"
     ],
     "depends": [
       "python3-gobject",
@@ -857,7 +857,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.7.2"
+    "version": "2.7.4"
   },
   {
     "archs": [
