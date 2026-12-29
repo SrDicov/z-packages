@@ -502,7 +502,7 @@
     "build_style": "fetch",
     "checkdepends": [],
     "checksum": [
-      "sha256:79fa0e8bdbe14a58f1084eb9a303d0ccda88f7f90071d7a503e6cad6cca879e3"
+      "sha256:3cc4cf19653c1fd77bf7780886dac86316b9d1cecb0f5319b19938d3edd203a1"
     ],
     "depends": [
       "alsa-lib",
@@ -530,7 +530,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.4.4"
+    "version": "0.4.5"
   },
   {
     "archs": [
@@ -4892,7 +4892,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:0add59735e9cacd000705821e0751d20aae4ad07adf9454224985e8179b036f4"
+      "sha256:47fbcaf1bd0e1b4ba86abd58dd3b6991d3e039ffd985dbfff842e488d0159c90"
     ],
     "depends": [
       "nodejs"
@@ -4912,7 +4912,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "1.19.0"
+    "version": "1.20.0"
   },
   {
     "archs": [
