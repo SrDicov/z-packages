@@ -1255,7 +1255,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:b6ed3da279ec2d4782329e4450a03dff85d51ba1a30b885f345a41d150a649bb"
+      "sha256:2234a6876a97cc82db74222cab556d1850a39172545c49f327f8345e4e944537"
     ],
     "depends": [
       "gpu-screen-recorder-nk",
@@ -1305,7 +1305,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "2.0.5"
+    "version": "2.0.6"
   },
   {
     "archs": [
