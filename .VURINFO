@@ -920,7 +920,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:59098b87c895d871635d37680e88000ae2b2b25b55428195b228ec589e35fb89"
+      "sha256:56bfc62d752d646960f1c4edab8d46a94206c9861ddf5f97a1e07179932e634f"
     ],
     "depends": [
       "font-util"
@@ -938,7 +938,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "7.9"
+    "version": "8.0"
   },
   {
     "archs": [
