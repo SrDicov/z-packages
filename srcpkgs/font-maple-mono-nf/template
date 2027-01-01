@@ -1,6 +1,6 @@
 # Template file for 'font-maple-mono-nf'
 pkgname=font-maple-mono-nf
-version=8.0
+version=8.1
 revision=1
 depends="font-util"
 short_desc="Monospace typeface with Nerd Font glyphs and ligatures"
@@ -8,7 +8,7 @@ maintainer="Dicov <SrDicov@gmail.com>"
 license="OFL-1.1"
 homepage="https://github.com/subframe7536/maple-font"
 distfiles="https://github.com/subframe7536/maple-font/releases/download/v${version}/MapleMono-NF.zip"
-checksum=56bfc62d752d646960f1c4edab8d46a94206c9861ddf5f97a1e07179932e634f
+checksum=f7f043fc34cc4434931d504caddf9e7d08ab6d59317734f5231f22483cfc6384
 
 do_install() {
 	vmkdir usr/share/fonts/TTF/maple-mono-nf
