@@ -11,10 +11,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
@@ -157,6 +159,44 @@ def validate_template_file(
     return None
 
 
+def _version_key(version: str) -> tuple:
+    return tuple(
+        (0, int(p)) if p.isdigit() else (1, p)
+        for p in re.split(r"(\d+)", version)
+        if p
+    )
+
+
+def _github_slug(tmpl: TemplateData) -> Optional[str]:
+    for df in tmpl.raw_distfiles or []:
+        m = re.search(r"github\.com/([^/]+/[^/]+)/(?:archive|releases)/", df)
+        if m:
+            return m.group(1).removesuffix(".git")
+    return None
+
+
+def _github_commit_date(slug: str, sha: str) -> Optional[str]:
+    url = f"https://api.github.com/repos/{slug}/commits/{sha}"
+    headers = {
+        "User-Agent": "autopkg-sync/1.0",
+        "Accept": "application/vnd.github.v3+json",
+    }
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        commit = data.get("commit", {})
+        return (
+            commit.get("committer", {}).get("date")
+            or commit.get("author", {}).get("date")
+        )
+    except Exception:
+        return None
+
+
 def compute_sync_plan(
     z_tmpl: TemplateData, n_tmpl: TemplateData
 ) -> Tuple[Optional[dict], Optional[str]]:
@@ -176,6 +216,30 @@ def compute_sync_plan(
     same_checksums = z_tmpl.checksums == n_tmpl.checksums
     if same_version and same_checksums and not changed_vars:
         return None, None
+
+    if not same_version and _version_key(z_tmpl.version) < _version_key(n_tmpl.version):
+        return (
+            None,
+            f"neko-pkgs tiene versión más reciente ({n_tmpl.version} > {z_tmpl.version})",
+        )
+
+    if same_version and not same_checksums:
+        for var, zval in z_extra.items():
+            nval = n_extra.get(var)
+            if not nval or nval == zval:
+                continue
+            if not (re.fullmatch(r"[0-9a-f]{40}", zval) and re.fullmatch(r"[0-9a-f]{40}", nval)):
+                continue
+            slug = _github_slug(z_tmpl) or _github_slug(n_tmpl)
+            if not slug:
+                continue
+            zdate = _github_commit_date(slug, zval)
+            ndate = _github_commit_date(slug, nval)
+            if zdate and ndate and ndate > zdate:
+                return (
+                    None,
+                    f"neko-pkgs tiene commit más reciente ({nval[:7]} > {zval[:7]})",
+                )
 
     if not sources_match(z_tmpl, n_tmpl):
         return None, "distfiles/fuente divergente respecto a z-packages"

@@ -62,7 +62,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Prepare SrDicov/neko-pkgs sync branch from upstream/main
+      - name: Prepare SrDicov/neko-pkgs sync branch from fork main
         run: |
           set -e
           if [ -z "$GH_TOKEN" ]; then
@@ -72,7 +72,12 @@ jobs:
           git clone "https://x-access-token:${GH_TOKEN}@github.com/${NEKO_FORK}.git" neko-pkgs
           git -C neko-pkgs remote add upstream "https://github.com/${NEKO_UPSTREAM}.git"
           git -C neko-pkgs fetch upstream main
-          git -C neko-pkgs checkout -B "$SYNC_BRANCH" upstream/main
+          git -C neko-pkgs config user.name "Dicov"
+          git -C neko-pkgs config user.email "SrDicov@gmail.com"
+          git -C neko-pkgs checkout -B "$SYNC_BRANCH" origin/main
+          if ! git -C neko-pkgs merge-base --is-ancestor upstream/main HEAD; then
+            git -C neko-pkgs merge --signoff --no-edit upstream/main
+          fi
 
       - name: Sync verified package metadata
         id: sync
