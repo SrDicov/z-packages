@@ -9,7 +9,8 @@ name: "Sync verified updates to SrDicov/neko-pkgs"
 # glibc+musl, bash -n, xlint, HTTP 200 y firma DCO -s), actualiza la rama
 # sync/from-z-packages en SrDicov/neko-pkgs, dispara staging en SrDicov/repo-neko
 # y abre (o reutiliza) 1 único PR consolidado hacia Neko-Void-Linux/neko-pkgs
-# con título "autopkg update" y cuerpo vacío (sin texto generado por IA).
+# con título "autopkg update" y cuerpo conforme a .github/pull_request_template.md
+# (rellenado de forma determinista con metadatos/CI, sin prosa generada por IA).
 
 on:
   push:
@@ -31,7 +32,7 @@ on:
         required: false
         default: "autopkg update"
       pr_body:
-        description: "Descripción humana para el PR consolidado (vacío por defecto; cero texto IA)"
+        description: "Descripción humana opcional para el PR consolidado (si está vacía se usa una línea factual generada por el workflow)"
         required: false
         default: ""
 
@@ -105,10 +106,22 @@ jobs:
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
           echo "pkgs=$PKGS" >> "$GITHUB_OUTPUT"
 
+      - name: Resolve packages for xlint validation
+        id: validate_pkgs
+        shell: bash
+        run: |
+          set -e
+          SYNCED="${{ steps.sync.outputs.pkgs }}"
+          COMMITTED=$(git -C neko-pkgs diff --name-only upstream/main.."$SYNC_BRANCH" | awk -F/ 'NF==2 && $2=="template" {print $1}' | sort -u | tr '\n' ' ')
+          PKGS=$(printf '%s %s\n' "$SYNCED" "$COMMITTED" | tr ' ' '\n' | sed '/^$/d' | sort -u | tr '\n' ' ' | xargs || true)
+          echo "pkgs=$PKGS" >> "$GITHUB_OUTPUT"
+          echo "Paquetes a validar con xlint: ${PKGS:-<ninguno>}"
+
       - name: Validate modified templates with xlint in Void container
-        if: steps.sync.outputs.count != '0'
+        id: validate
+        if: steps.validate_pkgs.outputs.pkgs != ''
         env:
-          PKGS: ${{ steps.sync.outputs.pkgs }}
+          PKGS: ${{ steps.validate_pkgs.outputs.pkgs }}
         run: |
           set -e
           docker run --rm -e PKGS="$PKGS" -v "$PWD/neko-pkgs:/neko:ro" -w /neko \
@@ -168,6 +181,8 @@ jobs:
         env:
           PR_TITLE: ${{ inputs.pr_title }}
           PR_BODY: ${{ inputs.pr_body }}
+          XLINT_VERIFIED: ${{ steps.validate.outcome == 'success' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -e
           ahead=$(git -C neko-pkgs rev-list --count upstream/main.."$SYNC_BRANCH")
@@ -175,16 +190,31 @@ jobs:
             echo "sync branch has no commits ahead of upstream/main; skipping PR creation."
             exit 0
           fi
+
+          BODY_ARGS=(
+            --repo neko-pkgs
+            --base upstream/main
+            --head "$SYNC_BRANCH"
+            --report sync-report.json
+            --run-url "$RUN_URL"
+            --description "$PR_BODY"
+            --output pr-body.md
+          )
+          if [ "$XLINT_VERIFIED" = "true" ]; then
+            BODY_ARGS+=(--xlint-verified)
+          fi
+          python3 .github/scripts/render-neko-pr-body.py "${BODY_ARGS[@]}"
+
           existing=$(gh pr list -R "$NEKO_UPSTREAM" --head "SrDicov:${SYNC_BRANCH}" --state open --json url -q '.[0].url' || true)
           if [ -n "$existing" ]; then
-            echo "Consolidated PR already open (updated in place): $existing"
+            gh pr edit "$existing" --body-file pr-body.md >/dev/null
+            echo "Consolidated PR already open (body updated from template): $existing"
             exit 0
           fi
           title="${PR_TITLE:-autopkg update}"
-          body="${PR_BODY:-}"
           gh pr create \
             --repo "$NEKO_UPSTREAM" \
             --base main \
             --head "SrDicov:${SYNC_BRANCH}" \
             --title "$title" \
-            --body "$body"
+            --body-file pr-body.md
