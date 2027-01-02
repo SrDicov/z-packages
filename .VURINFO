@@ -102,9 +102,9 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 5,
+    "revision": 1,
     "subpackages": [],
-    "version": "9.0.27"
+    "version": "9.0.30"
   },
   {
     "archs": [
@@ -749,6 +749,37 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
+      "sha256:eeeccf584ed7f114294eb8feec068f995573c9c2fe058294b5f46df46bbbd10c"
+    ],
+    "depends": [
+      "icu",
+      "ca-certificates",
+      "zlib",
+      "mit-krb5",
+      "libgcc"
+    ],
+    "distfiles": [
+      "https://builds.dotnet.microsoft.com/dotnet/Runtime/${version}/dotnet-runtime-${version}-linux-x64.tar.gz"
+    ],
+    "format_version": 1,
+    "hostmakedepends": [],
+    "maintainer": "JavierC <franckey@javierc.online>",
+    "makedepends": [],
+    "pkgname": "dotnet-runtime-nk",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 1,
+    "subpackages": [],
+    "version": "8.0.34"
+  },
+  {
+    "archs": [
+      "x86_64"
+    ],
+    "build_style": null,
+    "checkdepends": [],
+    "checksum": [
       "sha256:f69906bb4bbad3301e877dbc159e3f0b07d5d12bc5791573b4d997c7da81c973"
     ],
     "depends": [
@@ -778,6 +809,45 @@
     "revision": 1,
     "subpackages": [],
     "version": "0.139.0"
+  },
+  {
+    "archs": [
+      "x86_64"
+    ],
+    "build_style": null,
+    "checkdepends": [],
+    "checksum": [
+      "sha256:98f23e1b85a283e9fa734bdd89d99cc23cf3350f66bd5a4fc4ce50eaf5c02fe8"
+    ],
+    "depends": [
+      "gtk+3",
+      "libnotify",
+      "nss",
+      "libXScrnSaver",
+      "libXtst",
+      "xdg-utils",
+      "at-spi2-core",
+      "util-linux-libs",
+      "libsecret"
+    ],
+    "distfiles": [
+      "https://github.com/Equicord/Equibop/releases/download/v${version}/equibop_${version}_amd64.deb"
+    ],
+    "format_version": 1,
+    "hostmakedepends": [
+      "binutils",
+      "tar",
+      "xz"
+    ],
+    "maintainer": "JMX369 <jesusmxyx@gmail.com>",
+    "makedepends": [],
+    "pkgname": "equibop",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 1,
+    "subpackages": [],
+    "version": "3.3.9"
   },
   {
     "archs": [
@@ -993,6 +1063,87 @@
     "revision": 1,
     "subpackages": [],
     "version": "1.1"
+  },
+  {
+    "archs": [
+      "x86_64"
+    ],
+    "build_style": null,
+    "checkdepends": [],
+    "checksum": [],
+    "depends": [
+      "gaming-nk",
+      "gamescope",
+      "goverlay",
+      "epic-games-launcher",
+      "faugus-launcher",
+      "steam",
+      "MangoHud-32bit",
+      "MangoHud",
+      "vkBasalt",
+      "vkBasalt-32bit",
+      "wine",
+      "wine-gecko",
+      "wine-mono",
+      "winetricks",
+      "protontricks",
+      "antimicrox"
+    ],
+    "distfiles": [],
+    "format_version": 1,
+    "hostmakedepends": [],
+    "maintainer": "JMX369 <jesusmxyx@gmail.com>",
+    "makedepends": [],
+    "pkgname": "gaming-apps-nk",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 1,
+    "subpackages": [],
+    "version": "1.0"
+  },
+  {
+    "archs": [
+      "x86_64"
+    ],
+    "build_style": null,
+    "checkdepends": [],
+    "checksum": [],
+    "depends": [
+      "SDL2",
+      "SDL2-32bit",
+      "alsa-plugins",
+      "alsa-plugins-32bit",
+      "dbus-libs-32bit",
+      "gamemode",
+      "gnutls",
+      "gnutls-32bit",
+      "gst-plugins-base1",
+      "gtk+3-32bit",
+      "libgamemode-32bit",
+      "libopenal",
+      "libopenal-32bit",
+      "libva",
+      "libva-32bit",
+      "mesa-dri",
+      "mesa-dri-32bit",
+      "nss",
+      "nss-32bit",
+      "vulkan-loader",
+      "vulkan-loader-32bit"
+    ],
+    "distfiles": [],
+    "format_version": 1,
+    "hostmakedepends": [],
+    "maintainer": "JMX369 <jesusmxyx@gmail.com>",
+    "makedepends": [],
+    "pkgname": "gaming-nk",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 1,
+    "subpackages": [],
+    "version": "1.0"
   },
   {
     "archs": [
@@ -2403,6 +2554,39 @@
   },
   {
     "archs": [
+      "x86_64"
+    ],
+    "build_style": null,
+    "checkdepends": [],
+    "checksum": [],
+    "depends": [
+      "linux-firmware-intel",
+      "libva-intel-driver-irql",
+      "intel-media-driver",
+      "intel-gmmlib",
+      "intel-ucode",
+      "mesa-dri",
+      "mesa-dri-32bit",
+      "mesa-vaapi",
+      "mesa-vaapi-32bit",
+      "mesa-vulkan-intel",
+      "mesa-vulkan-intel-32bit"
+    ],
+    "distfiles": [],
+    "format_version": 1,
+    "hostmakedepends": [],
+    "maintainer": "JMX369 <jesusmxyx@gmail.com>",
+    "makedepends": [],
+    "pkgname": "intel-support",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 1,
+    "subpackages": [],
+    "version": "1.0"
+  },
+  {
+    "archs": [
       "all"
     ],
     "build_style": "meson",
@@ -3229,7 +3413,7 @@
     "build_style": "meson",
     "checkdepends": [],
     "checksum": [
-      "sha256:bbb80b9f981d836119bbbedc5d4302f13b6388b4f417e1c9bfc9736786599256"
+      "sha256:6e3a4d1ab703131e2cff14dab2b137fd4d91320df0a824d10f2ca10fee5d6c07"
     ],
     "depends": [
       "dbus",
@@ -3238,7 +3422,7 @@
       "xorg-server-xwayland)"
     ],
     "distfiles": [
-      "https://github.com/Neko-Void-Linux/mango/archive/${_sha}.tar.gz"
+      "https://github.com/Neko-Void-Linux/mango/releases/download/${version}/mango-${version}.zip"
     ],
     "format_version": 1,
     "hostmakedepends": [
@@ -3270,9 +3454,9 @@
       "mangowc>=0"
     ],
     "restricted": false,
-    "revision": 4,
+    "revision": 1,
     "subpackages": [],
-    "version": "0.19.2"
+    "version": "0.19.20"
   },
   {
     "archs": [
@@ -3540,7 +3724,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:3dbc16e9270732e2921f6f72e46afd4a2086f5603176fa22e926d4a4f115c624"
+      "sha256:76a83311a2d2655f0743920d240a65f50dff75bbea529a612068b2064da45595"
     ],
     "depends": [],
     "distfiles": [
@@ -3554,7 +3738,7 @@
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 8,
+    "revision": 9,
     "subpackages": [],
     "version": "7.2"
   },
@@ -4014,6 +4198,34 @@
     "revision": 1,
     "subpackages": [],
     "version": "2.7.0"
+  },
+  {
+    "archs": [
+      "x86_64"
+    ],
+    "build_style": null,
+    "checkdepends": [],
+    "checksum": [
+      "sha256:ca32ea69dc63fbf50aab8513d6950522a09646b60433c2d24966a5de0d9a3a25"
+    ],
+    "depends": [
+      "icu",
+      "dotnet-runtime-nk"
+    ],
+    "distfiles": [
+      "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v${version}/opentabletdriver-${version}_linux-x64_simple.tar.gz"
+    ],
+    "format_version": 1,
+    "hostmakedepends": [],
+    "maintainer": "JavierC <franckey@javierc.online>",
+    "makedepends": [],
+    "pkgname": "opentabletdriver-nk",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 1,
+    "subpackages": [],
+    "version": "0.6.8.1"
   },
   {
     "archs": [
@@ -5673,7 +5885,46 @@
     "depends": [
       "binutils",
       "tar",
-      "xz"
+      "xz",
+      "desktop-file-utils",
+      "hicolor-icon-theme",
+      "xdg-utils",
+      "zenity",
+      "bubblewrap",
+      "libgcc-32bit",
+      "libstdc++-32bit",
+      "libdrm-32bit",
+      "libglvnd-32bit",
+      "libibus",
+      "libibus-32bit",
+      "vulkan-loader-32bit",
+      "libopenal-32bit",
+      "libXrandr-32bit",
+      "libnm-32bit",
+      "dbus-glib",
+      "libXtst",
+      "libdrm",
+      "libpciaccess",
+      "libxshmfence",
+      "nss-32bit",
+      "nss",
+      "p11-kit",
+      "p11-kit-32bit",
+      "gtk+-32bit",
+      "gdk-pixbuf-32bit",
+      "libcurl",
+      "gtk+-32bit",
+      "libpipewire-32bit",
+      "libva-32bit",
+      "libvdpau-32bit",
+      "libvdpau",
+      "mesa-dri",
+      "mesa-dri-32bit",
+      "steam-udev-rules",
+      "SDL2",
+      "SDL2-32bit",
+      "libpulseaudio-32bit",
+      "alsa-plugins-pulseaudio-32bit"
     ],
     "distfiles": [
       "${_site}/releases/download/deb-build/steam_latest.deb"
@@ -5684,13 +5935,13 @@
       "tar",
       "xz"
     ],
-    "maintainer": "Orphaned <orphan@voidlinux.org>",
+    "maintainer": "JavierC <franckey@javierc.online>",
     "makedepends": [],
     "pkgname": "steam-bin",
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 16,
+    "revision": 17,
     "subpackages": [],
     "version": "1.0.0.85"
   },
@@ -5706,7 +5957,48 @@
     "depends": [
       "binutils",
       "tar",
-      "xz"
+      "xz",
+      "xhost",
+      "desktop-file-utils",
+      "hicolor-icon-theme",
+      "xdg-utils",
+      "zenity",
+      "bubblewrap",
+      "libgcc-32bit",
+      "libstdc++-32bit",
+      "libdrm-32bit",
+      "libglvnd-32bit",
+      "libibus",
+      "libibus-32bit",
+      "vulkan-loader-32bit",
+      "vulkan-loader",
+      "libopenal-32bit",
+      "libXrandr-32bit",
+      "libnm-32bit",
+      "dbus-glib",
+      "libXtst",
+      "libdrm",
+      "libpciaccess",
+      "libxshmfence",
+      "nss-32bit",
+      "nss",
+      "p11-kit",
+      "p11-kit-32bit",
+      "gtk+-32bit",
+      "gdk-pixbuf-32bit",
+      "libcurl",
+      "gtk+-32bit",
+      "libpipewire-32bit",
+      "libva-32bit",
+      "libvdpau-32bit",
+      "libvdpau",
+      "mesa-dri",
+      "mesa-dri-32bit",
+      "steam-udev-rules",
+      "SDL2",
+      "SDL2-32bit",
+      "libpulseaudio-32bit",
+      "alsa-plugins-pulseaudio-32bit"
     ],
     "distfiles": [
       "${_site}/releases/download/deb-build/steam_latest.deb"
@@ -5717,13 +6009,13 @@
       "tar",
       "xz"
     ],
-    "maintainer": "Orphaned <orphan@voidlinux.org>",
+    "maintainer": "JavierC <franckey@javierc.online>",
     "makedepends": [],
     "pkgname": "steam-nk",
     "provides": [],
     "replaces": [],
     "restricted": false,
-    "revision": 17,
+    "revision": 18,
     "subpackages": [],
     "version": "1.0.0.85"
   },
@@ -6558,6 +6850,31 @@
     "revision": 1,
     "subpackages": [],
     "version": "1.0.4"
+  },
+  {
+    "archs": [
+      "x86_64"
+    ],
+    "build_style": null,
+    "checkdepends": [],
+    "checksum": [
+      "sha256:e78bec5d1121e02fb6bb656ba20b3f5ac0df93cc9a1d8eb86cb466c3998e11f9"
+    ],
+    "depends": [],
+    "distfiles": [
+      "https://github.com/elkowar/yolk/releases/download/v${version}/yolk_dots-x86_64-unknown-linux-gnu.tar.xz"
+    ],
+    "format_version": 1,
+    "hostmakedepends": [],
+    "maintainer": "JMX369 <jesusmxyx@gmail.com>",
+    "makedepends": [],
+    "pkgname": "yolk",
+    "provides": [],
+    "replaces": [],
+    "restricted": false,
+    "revision": 1,
+    "subpackages": [],
+    "version": "1.3.0"
   },
   {
     "archs": [
