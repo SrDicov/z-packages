@@ -1,3 +1,0 @@
-
-export PATH="/usr/bin:$PATH"
-exec /opt/Hydra/hydralauncher.bin --no-sandbox --disable-gpu-sandbox "$@"
