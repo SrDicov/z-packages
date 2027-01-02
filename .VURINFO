@@ -3175,17 +3175,13 @@
     ],
     "build_style": "cmake",
     "checkdepends": [],
-    "checksum": [
-      "sha256:f07c82b2bb58c65c0e4053529f430de44bd1c3f46f5915d82f38797ea5aff784"
-    ],
+    "checksum": [],
     "depends": [
       "vulkan-loader",
       "Vulkan-Tools",
       "mesa"
     ],
-    "distfiles": [
-      "https://git.lsfg-vk.dev/lsfg-vk/snapshot/lsfg-vk-${_ver}.tar.xz"
-    ],
+    "distfiles": [],
     "format_version": 1,
     "hostmakedepends": [
       "cmake",
@@ -3193,7 +3189,8 @@
       "llvm",
       "pkg-config",
       "gcc",
-      "libstdc++-devel"
+      "libstdc++-devel",
+      "git"
     ],
     "maintainer": "JavierC <javiercyt@atomicmail.io>",
     "makedepends": [
