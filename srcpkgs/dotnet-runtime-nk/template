@@ -1,0 +1,25 @@
+# Template file for 'dotnet-runtime-nk'
+pkgname=dotnet-runtime-nk
+version=8.0.34
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+depends="icu ca-certificates zlib mit-krb5 libgcc"
+short_desc=".NET 8.0 Runtime"
+maintainer="JavierC <franckey@javierc.online>"
+license="MIT"
+homepage="https://dotnet.microsoft.com/"
+distfiles="https://builds.dotnet.microsoft.com/dotnet/Runtime/${version}/dotnet-runtime-${version}-linux-x64.tar.gz"
+checksum=eeeccf584ed7f114294eb8feec068f995573c9c2fe058294b5f46df46bbbd10c
+noshlibprovides=yes
+
+do_install() {
+	vmkdir etc/dotnet
+	echo "/usr/lib/dotnet" > "${DESTDIR}/etc/dotnet/install_location"
+	vmkdir usr/lib/dotnet
+	vcopy . usr/lib/dotnet
+
+	vmkdir usr/bin
+	ln -sf /usr/lib/dotnet/dotnet "${DESTDIR}/usr/bin/dotnet"
+	vlicense LICENSE.txt
+}

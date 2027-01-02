@@ -2,8 +2,11 @@
 exclude:
   - "aquamarine"
   - "falcond"
+  - "gaming-apps-nk"
+  - "gaming-nk"
   - "fcitx5-mozc-ut"
   - "horizon-launcher"
+  - "intel-support"
   - "hypr-dynamic-cursors"
   - "hyprglass"
   - "hyprgraphics"
@@ -18,7 +21,6 @@ exclude:
   - "mozc-ut"
   - "mozc-ut-base"
   - "msttcorefonts"
-  - "neko-backgrounds"
   - "neko-base"
   - "neko-icons"
   - "neko-themes"
@@ -343,10 +345,9 @@ packages:
     options:
       version_regex: "^v?([0-9]+(?:\\.[0-9]+)+)(?:_[0-9]+)?$"
   mangowc-nk:
-    backend: "git_commits"
-    url: "https://github.com/Neko-Void-Linux/mango.git"
-    options:
-      commit_var: "_sha"
+    backend: "github_api"
+    url: "https://github.com/Neko-Void-Linux/mango"
+    pattern: "^mango-([0-9]+(?:\\.[0-9]+)+)\\.zip$"
   mangowc-latest:
     backend: "git_commits"
     url: "https://github.com/Neko-Void-Linux/mango.git"
@@ -386,3 +387,25 @@ packages:
   swaytiles:
     backend: "git_commits"
     url: "https://github.com/sertacartun/swaytiles.git"
+
+  neko-backgrounds:
+    backend: "git_commits"
+    url: "https://github.com/Neko-Void-Linux/neko-backgrounds.git"
+    options:
+      commit_var: "_commit"
+  equibop:
+    backend: "github_api"
+    url: "https://github.com/Equicord/Equibop"
+    pattern: "^equibop_([0-9]+(?:\\.[0-9]+)+)_amd64\\.deb$"
+  opentabletdriver-nk:
+    backend: "github_api"
+    url: "https://github.com/OpenTabletDriver/OpenTabletDriver"
+    pattern: "^opentabletdriver-([0-9]+(?:\\.[0-9]+)+)_linux-x64_simple\\.tar\\.gz$"
+  yolk:
+    backend: "github_api"
+    url: "https://github.com/elkowar/yolk"
+    pattern: "^v([0-9]+(?:\\.[0-9]+)+)$"
+  dotnet-runtime-nk:
+    backend: "regex"
+    url: "https://builds.dotnet.microsoft.com/dotnet/release-metadata/8.0/releases.json"
+    pattern: '"release-version"\s*:\s*"([0-9]+\.[0-9]+\.[0-9]+)"'

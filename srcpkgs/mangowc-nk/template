@@ -1,7 +1,7 @@
 # Template file for 'mangowc-nk'
 pkgname=mangowc-nk
-version=0.19.2
-revision=4
+version=0.19.20
+revision=1
 archs="x86_64*"
 build_style=meson
 configure_args="$(vopt_if xwayland -Dxwayland=enabled -Dxwayland=disabled)"
@@ -15,11 +15,11 @@ maintainer="JavierC <javiercyt@atomicmail.io>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/mangowm/mango"
 changelog="https://github.com/mangowm/mango/releases"
-_sha=ada3382d1e77cef69a08b337245a9d12f088ef31
-distfiles="https://github.com/Neko-Void-Linux/mango/archive/${_sha}.tar.gz"
-checksum=bbb80b9f981d836119bbbedc5d4302f13b6388b4f417e1c9bfc9736786599256
+distfiles="https://github.com/Neko-Void-Linux/mango/releases/download/${version}/mango-${version}.zip"
+checksum=6e3a4d1ab703131e2cff14dab2b137fd4d91320df0a824d10f2ca10fee5d6c07
+
 create_wrksrc=yes
-build_wrksrc="mango-${_sha}"
+build_wrksrc="mango-${version}"
 build_options="xwayland"
 desc_option_xwayland="Enable Xwayland support"
 conf_files="/etc/mango/config.conf /etc/mango/config.toml"

@@ -275,7 +275,12 @@ chroot_sync_repodata() {
     fi
 
     echo "syslog=false" > $confdir/00-xbps-src.conf
-    echo "staging=true" >> $confdir/00-xbps-src.conf
+    # Build against the stable repository index by default: Void's staged
+    # packages can be mid-transition (e.g. python3 staged before musl
+    # python3-gobject is rebuilt) and break unrelated builds.
+    if [ "${XBPS_ENABLE_STAGING}" = "yes" ]; then
+        echo "staging=true" >> $confdir/00-xbps-src.conf
+    fi
 
     # Copy host repos to the cross root.
     if [ -n "$XBPS_CROSS_BUILD" ]; then
@@ -304,7 +309,9 @@ chroot_sync_repodata() {
         fi
 
         echo "syslog=false" > $crossconfdir/00-xbps-src.conf
-        echo "staging=true" >> $crossconfdir/00-xbps-src.conf
+        if [ "${XBPS_ENABLE_STAGING}" = "yes" ]; then
+            echo "staging=true" >> $crossconfdir/00-xbps-src.conf
+        fi
     fi
 
 
