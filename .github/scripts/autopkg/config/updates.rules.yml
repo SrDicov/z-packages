@@ -90,6 +90,10 @@ packages:
     backend: "tags"
     url: "https://github.com/horizon-rust/horizon"
     pattern: "launcher@"
+  hydra-launcher:
+    backend: "github_api"
+    url: "https://github.com/hydralauncher/hydra"
+    pattern: "^Hydra-Neo-(?P<version>[0-9]+(?:\\.[0-9]+)+)-(?P<_hash>[0-9a-f]+)-amd64\\.deb$"
   ime-desktop:
     backend: "ime-current"
     url: "https://desktop-updates.imem.me/current2"

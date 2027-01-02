@@ -158,7 +158,7 @@ class GitHubBackend(BaseDetectorBackend):
 
             # Check if expected assets exist in this release (e.g., skip Nightly releases with different asset names)
             if template_data.distfiles:
-                cand_ver, _ = _version_from_asset(rel)
+                cand_ver, cand_vars = _version_from_asset(rel)
                 if not cand_ver:
                     cleaned = re.sub(r'^(?:v|ver|release)[-_]?', '', tag, flags=re.IGNORECASE)
                     m = re.search(r'\b(\d+(?:[._-][a-zA-Z0-9]+)*)\b', cleaned)
@@ -185,7 +185,9 @@ class GitHubBackend(BaseDetectorBackend):
                     from core.template import TemplateEditor
 
                     expected_filenames = []
-                    vars_dict = TemplateEditor.resolve_vars_for_version(template_data, cand_ver)
+                    vars_dict = TemplateEditor.resolve_vars_for_version(
+                        template_data, cand_ver, cand_vars
+                    )
                     dfs = template_data.raw_distfiles if template_data.raw_distfiles else template_data.distfiles
                     for df in dfs:
                         if "/releases/download/" in df:

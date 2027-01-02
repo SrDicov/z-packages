@@ -265,6 +265,39 @@ packages:
         self.assertIsNotNone(res)
         self.assertEqual(res.latest_version, "2026")
 
+    def test_github_backend_expands_named_vars_in_expected_asset(self):
+        import json
+        from unittest import mock
+        from core.template import TemplateEditor
+        from detector.backends.github import GitHubBackend
+        from detector.rules import PackageRule
+
+        tmpl = TemplateEditor.parse_string(
+            "pkgname=hydra-launcher\nversion=5.0.4\nrevision=1\n_hash=b6b6f07\n"
+            'distfiles="https://github.com/hydralauncher/hydra/releases/download/v${version}/Hydra-Neo-${version}-${_hash}-amd64.deb"\n'
+        )
+        rule = PackageRule(
+            pkgname="hydra-launcher",
+            backend="github_api",
+            url="https://github.com/hydralauncher/hydra",
+            pattern=r"^Hydra-Neo-(?P<version>[0-9]+(?:\.[0-9]+)+)-(?P<_hash>[0-9a-f]+)-amd64\.deb$",
+        )
+        mock_rel = {
+            "tag_name": "v5.0.5",
+            "prerelease": False,
+            "html_url": "https://github.com/hydralauncher/hydra/releases/tag/v5.0.5",
+            "assets": [{"name": "Hydra-Neo-5.0.5-1234abc-amd64.deb"}],
+        }
+        mock_resp = mock.MagicMock()
+        mock_resp.headers.get.return_value = None
+        mock_resp.read.return_value = json.dumps(mock_rel).encode("utf-8")
+        mock_resp.__enter__.return_value = mock_resp
+        with mock.patch("urllib.request.urlopen", return_value=mock_resp):
+            res = GitHubBackend().detect_latest(tmpl, rule)
+        self.assertIsNotNone(res)
+        self.assertEqual(res.latest_version, "5.0.5")
+        self.assertEqual(res.extra["named_vars"]["_hash"], "1234abc")
+
     def test_json_keys_backend(self):
         import json
         from unittest import mock
