@@ -1619,35 +1619,35 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:1091b3f2770b9f3669e57d6eba74a9aa226fb60852dbb9af8a848c7c3c86d458"
+      "sha256:2f69865fafbb4d83527e23199dad9bd5bc21c6ff5275f796e7e213b8104ec9f0"
     ],
     "depends": [
-      "gtk+3",
-      "nss",
       "alsa-lib",
-      "nspr",
-      "at-spi2-core",
-      "libsecret",
-      "libnotify",
-      "libXtst",
-      "libXScrnSaver",
+      "cairo",
       "eudev-libudev",
-      "libcups",
-      "libXrandr",
-      "libXcomposite",
-      "libXdamage",
+      "fontconfig",
+      "gdk-pixbuf",
+      "glib",
+      "gtk+3",
+      "libdav1d",
+      "libgcc",
+      "libpipewire",
+      "libsoup3",
+      "libssl3",
+      "libstdc++",
+      "libva",
+      "libvdpau",
+      "libX11",
+      "libxcb",
       "libxkbcommon",
-      "libgbm",
-      "mesa-dri",
-      "xrandr",
-      "hicolor-icon-theme",
-      "p7zip",
+      "libxkbcommon-x11",
+      "libwebkit2gtk41",
       "python3",
-      "libtorrent-rasterbar-python3",
-      "xdg-utils"
+      "xdg-utils",
+      "zlib"
     ],
     "distfiles": [
-      "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher_${version}_amd64.deb"
+      "${_site}/v${version}/Hydra-Neo-${version}-${_hash}-amd64.deb"
     ],
     "format_version": 1,
     "hostmakedepends": [
@@ -1665,7 +1665,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "4.4.3"
+    "version": "5.0.4"
   },
   {
     "archs": [
@@ -4417,6 +4417,7 @@
       "openjdk17",
       "pkg-config",
       "qt6-base",
+      "qt6-tools",
       "scdoc"
     ],
     "maintainer": "Dicov <SrDicov@gmail.com>",
@@ -4426,7 +4427,10 @@
       "libgamemode-devel",
       "qrencode-devel",
       "qt6-base-devel",
+      "qt6-base-private-devel",
       "qt6-networkauth-devel",
+      "qt6-svg-devel",
+      "qt6-tools-devel",
       "tomlplusplus-devel",
       "zlib-devel"
     ],
@@ -4442,7 +4446,7 @@
       "pineconemc-bin>=0"
     ],
     "restricted": false,
-    "revision": 1,
+    "revision": 2,
     "subpackages": [],
     "version": "12.0.0"
   },
@@ -5782,7 +5786,7 @@
     "build_style": null,
     "checkdepends": [],
     "checksum": [
-      "sha256:942e9aa9e34dbe696c11ace35ca35859a73560b3cf3c155155fc233ca19699ff"
+      "sha256:d930a1a8dd6120ca7805eccc415d6f837f03cc0008cb3153a98a0ff5f83f0444"
     ],
     "depends": [],
     "distfiles": [
@@ -5804,7 +5808,7 @@
     "restricted": false,
     "revision": 1,
     "subpackages": [],
-    "version": "0.15.0"
+    "version": "0.15.1"
   },
   {
     "archs": [
